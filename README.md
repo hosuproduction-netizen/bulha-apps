@@ -1,0 +1,47 @@
+# bulha-apps
+
+블하티비에서 만든 앱들의 **업데이트 정보와 배포 파일**을 모아두는 곳입니다.
+
+앱이 켜질 때 이 저장소의 `update.json`을 읽어, 새 버전이 있으면
+사용자에게 알려줍니다. 하루에 한 번만 확인하고, 그 외에는
+어떤 정보도 주고받지 않습니다.
+
+## update.json
+
+```
+https://raw.githubusercontent.com/hosuproduction-netizen/bulha-apps/main/update.json
+```
+
+앱마다 하나씩 항목을 둡니다. 열쇠값은 앱의 번들 ID입니다.
+
+| 항목 | 설명 |
+|---|---|
+| `name` | 알림에 보여줄 이름 |
+| `latestVersion` | 최신 버전 |
+| `minimumVersion` | 이 버전보다 낮으면 업데이트를 건너뛸 수 없게 합니다. 비워두면 모두 건너뛸 수 있습니다 |
+| `releasedAt` | 배포일 (`YYYY-MM-DD`) |
+| `downloadUrl` | 내려받을 파일 주소 |
+| `releaseNotesUrl` | 변경 내용을 적어둔 쪽 주소 |
+| `notes` | 알림에 보여줄 짧은 줄들. 서너 줄이 적당합니다 |
+
+### 새 앱을 추가하려면
+
+`apps` 아래에 번들 ID를 열쇠로 항목을 하나 더 넣으면 됩니다.
+앱 쪽에는 이 주소를 읽는 코드가 들어가 있어야 합니다.
+
+## 배포
+
+릴리스 태그는 `<앱이름>-v<버전>` 꼴로 답니다.
+
+```
+exifframe-v0.8.54
+geulkkol-v3.11.0
+```
+
+내려받을 파일은 그 릴리스에 첨부하고, `update.json`의
+`downloadUrl`이 그 파일을 정확히 가리키는지 확인합니다.
+
+## 올린 뒤 확인
+
+위 `update.json` 주소를 브라우저로 열어 내용이 그대로 보이는지,
+`downloadUrl`을 눌렀을 때 파일이 받아지는지 두 가지를 봅니다.
