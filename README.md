@@ -45,3 +45,7 @@ geulkkol-v3.11.0
 
 위 `update.json` 주소를 브라우저로 열어 내용이 그대로 보이는지,
 `downloadUrl`을 눌렀을 때 파일이 받아지는지 두 가지를 봅니다.
+
+## 개인정보처리방침
+
+- [Stillboard](privacy/stillboard.md)
