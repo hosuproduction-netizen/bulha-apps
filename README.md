@@ -38,7 +38,7 @@ exifframe-v0.8.54
 geulkkol-v3.11.0
 ```
 
-내려받을 파일은 그 릴리스에 첨부하고, `update.json`의
+서명·공증한 `.pkg`를 그 릴리스에 첨부하고, `update.json`의
 `downloadUrl`이 그 파일을 정확히 가리키는지 확인합니다.
 
 ## 올린 뒤 확인
