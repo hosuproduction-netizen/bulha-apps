@@ -154,6 +154,7 @@ return function(core)
     local code = field(body, "code")
     core.log("카톡 보내기 실패: " .. body:sub(1, 200))
     if code == -401 then os.remove(tokenFile) return false, "expired" end
+    if code == -402 then return false, "no_consent" end
     if code == -10 or code == -9798 then return false, "quota" end
     return false, tostring(code or "network")
   end
@@ -242,6 +243,14 @@ return function(core)
         return false, "카카오 앱의 클라이언트 시크릿이 켜져 있습니다. 개발자에게 알려 주십시오."
       end
       return false, "카카오에서 열쇠를 받지 못했습니다. (" .. tostring(field(body, "error_description") or field(body, "error") or "응답 없음") .. ")"
+    end
+    -- 동의 화면에서 ‘카카오톡 메시지 전송’을 체크하지 않으면 열쇠는 나와도 카톡을 보낼 수 없다.
+    -- 연결을 되돌려 두면 다음에 누를 때 동의 화면이 다시 나온다.
+    local scope = field(body, "scope")
+    if scope and not scope:find("talk_message", 1, true) then
+      post("https://kapi.kakao.com/v1/user/unlink", {}, t.access_token)
+      os.remove(tokenFile)
+      return false, "‘카카오톡 메시지 전송’에 동의해야 카톡으로 알림을 받을 수 있습니다. 다시 눌러서 동의 화면에서 체크해 주십시오."
     end
     save(t)
     return true

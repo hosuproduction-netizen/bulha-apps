@@ -257,6 +257,8 @@ function M.send(cfg, kind, title, body)
       results.kakao = ok
       if why == "expired" or why == "not_connected" then
         M.desktop("⚠️ 렌더 알리미", "카톡 연결이 끊겼습니다. 워크스페이스 › 스크립트 › 렌더 알리미 설정에서 다시 연결해 주십시오.", false)
+      elseif why == "no_consent" then
+        M.desktop("⚠️ 렌더 알리미", "‘카카오톡 메시지 전송’ 동의가 없어 카톡을 보내지 못했습니다. 렌더 알리미 설정에서 다시 연결하고 동의해 주십시오.", false)
       end
     end
   end
