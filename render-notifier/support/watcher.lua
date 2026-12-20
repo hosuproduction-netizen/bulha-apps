@@ -40,7 +40,8 @@ for _ = 1, 43200 do -- 2초마다, 최대 24시간
   local st = project:GetRenderJobStatus(jobId) or {}
   local jobStatus = st.JobStatus
   if jobStatus == "Complete" or jobStatus == "Failed" or jobStatus == "Cancelled" then
-    if core.markSent(jobId) then
+    -- 같은 작업을 다시 렌더하면 작업 ID가 같으므로, 렌더 시간까지 붙여 한 번의 렌더를 구분한다.
+    if core.markSent(jobId .. ":" .. tostring(st.TimeTakenToRenderInMs or startedAt)) then
       local seconds = tonumber(st.TimeTakenToRenderInMs) and st.TimeTakenToRenderInMs / 1000 or (os.time() - startedAt)
       local kind, title, body = core.finishMessage(info, jobStatus, seconds, st.Error)
       core.send(cfg, kind, title, body)

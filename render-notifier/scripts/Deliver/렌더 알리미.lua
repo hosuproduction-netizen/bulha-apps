@@ -37,7 +37,7 @@ local ok, err = pcall(function()
   end
   local st = project and project:GetRenderJobStatus(jobId) or {}
   local jobStatus = st.JobStatus or "Complete"
-  if not core.markSent(jobId) then return end
+  if not core.markSent(jobId .. ":" .. tostring(st.TimeTakenToRenderInMs or os.time())) then return end
   local info = core.jobInfo(project, jobId)
   local seconds = (tonumber(st.TimeTakenToRenderInMs) or 0) / 1000
   local kind, title, body = core.finishMessage(info, jobStatus, seconds, triggerError ~= "" and triggerError or st.Error)
