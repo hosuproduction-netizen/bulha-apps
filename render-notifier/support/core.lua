@@ -192,11 +192,11 @@ end
 function M.desktop(title, body, withSound)
   if M.isMac then
     local file = tempPath("note.applescript")
-    local script = "display notification " .. appleString(body) .. " with title " .. appleString(title)
-    if withSound then script = script .. ' sound name "Glass"' end
-    writeFile(file, script)
+    -- 알림 소리는 알림이 실제로 떠야 나므로, 소리는 따로 낸다 (알림 권한이 꺼져 있어도 소리는 들리게).
+    writeFile(file, "display notification " .. appleString(body) .. " with title " .. appleString(title))
     local ok = run("/usr/bin/osascript " .. quote(file))
     os.remove(file)
+    if withSound then M.playSound() end
     return ok
   elseif M.isWin then
     local file = tempPath("note.ps1")
