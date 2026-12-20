@@ -7,7 +7,7 @@ return function(core)
   local K = {}
 
   K.REST_KEY = "dfbbc96cb8d59aaaa2c476d928219a3f"
-  K.CLIENT_SECRET = "" -- 카카오 앱에서 클라이언트 시크릿을 켰을 때만 넣는다
+  K.CLIENT_SECRET = "3ReijLqd5IE24R5rsRDhkkwIqgGQPaeY" -- 카카오 앱의 클라이언트 시크릿 (설치형 도구라 숨길 수 없는 값)
   K.PORT = 47821
   K.REDIRECT = "http://localhost:47821/kakao"
   K.LINK = "https://github.com/hosuproduction-netizen/bulha-apps/tree/main/render-notifier"
