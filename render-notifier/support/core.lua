@@ -273,13 +273,14 @@ end
 
 --- 렌더 큐에서 이 작업의 정보(타임라인, 파일 이름)를 찾는다.
 function M.jobInfo(project, jobId)
-  local info = { timeline = "타임라인", file = "", project = "" }
+  local info = { timeline = "타임라인", file = "", folder = "", project = "" }
   pcall(function()
     info.project = project:GetName() or ""
     for _, j in pairs(project:GetRenderJobList() or {}) do
       if type(j) == "table" and j.JobId == jobId then
         info.timeline = j.TimelineName or info.timeline
         info.file = j.OutputFilename or ""
+        info.folder = j.TargetDir or ""
       end
     end
   end)
@@ -301,24 +302,40 @@ function M.markSent(jobId)
   return true
 end
 
-function M.finishMessage(info, jobStatus, seconds, errorText)
-  local where = info.timeline
-  if info.project ~= "" then where = info.project .. " › " .. info.timeline end
-  if jobStatus == "Failed" then
-    local body = where
-    if errorText and errorText ~= "" then body = body .. "\n" .. errorText end
-    return "failed", "❌ 렌더 실패", body
-  elseif jobStatus == "Cancelled" then
-    return "cancelled", "⏹ 렌더 취소", where
+--- 저장 경로: 폴더 + 파일 이름.
+function M.outputPath(info)
+  if info.folder == "" then return info.file end
+  if info.file == "" then return info.folder end
+  local folder = info.folder:gsub("[/\\]+$", "")
+  return folder .. sep .. info.file
+end
+
+local function lines(list)
+  local out = {}
+  for _, pair in ipairs(list) do
+    if pair[2] and pair[2] ~= "" then out[#out + 1] = pair[1] .. ": " .. pair[2] end
   end
-  local body = where .. " · " .. M.duration(seconds)
-  if info.file ~= "" then body = body .. "\n" .. info.file end
-  return "done", "✅ 렌더 완료", body
+  return table.concat(out, "\n")
+end
+
+function M.finishMessage(info, jobStatus, seconds, errorText)
+  if jobStatus == "Failed" then
+    return "failed", "❌ 렌더 실패", lines({
+      { "프로젝트", info.project }, { "타임라인", info.timeline }, { "오류", errorText or "" },
+    })
+  elseif jobStatus == "Cancelled" then
+    return "cancelled", "⏹ 렌더 취소", lines({ { "프로젝트", info.project }, { "타임라인", info.timeline } })
+  end
+  return "done", "✅ 렌더 완료", lines({
+    { "프로젝트", info.project }, { "타임라인", info.timeline },
+    { "걸린 시간", M.duration(seconds) }, { "저장 경로", M.outputPath(info) },
+  })
 end
 
 function M.progressMessage(info, percent, remainingSeconds)
-  return "progress", string.format("⏳ 렌더 %d%%", percent),
-    string.format("%s · 남은 시간 약 %s", info.timeline, M.duration(remainingSeconds))
+  return "progress", string.format("⏳ 렌더 %d%%", percent), lines({
+    { "프로젝트", info.project }, { "타임라인", info.timeline }, { "남은 시간", "약 " .. M.duration(remainingSeconds) },
+  })
 end
 
 --- 50%·90% 알림을 보낼지: 전체 예상 시간이 기준(분)을 넘을 때만.
