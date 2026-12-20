@@ -1,6 +1,6 @@
 # 렌더 알리미 (개발 중)
 
-다빈치 리졸브 렌더가 끝나면 화면 알림·소리·디스코드·슬랙으로 알려 주는 스크립트입니다. 카톡 알림은 다음 버전에서 추가합니다.
+다빈치 리졸브 렌더가 끝나면 화면 알림·소리·디스코드·슬랙·카톡(나에게 보내기)으로 알려 주는 스크립트입니다.
 따로 켜 두는 앱 없이 다빈치 스크립트만으로 동작합니다.
 
 ## 들어 있는 것
@@ -11,9 +11,10 @@
 | `scripts/Utility/렌더 알리미 설정.lua` | 다빈치 `Fusion/Scripts/Utility` | 워크스페이스 › 스크립트 메뉴의 설정 창 |
 | `support/core.lua` | `RenderNotifier` 폴더 | 설정, 메시지, 알림 보내기 |
 | `support/watcher.lua` | `RenderNotifier` 폴더 | 렌더 동안 진행률을 지켜보는 스크립트 |
+| `support/kakao.lua` | `RenderNotifier` 폴더 | 카톡 연결과 나에게 보내기 |
 
 `RenderNotifier` 폴더: 맥 `~/Library/Application Support/RenderNotifier`, 윈도우 `%APPDATA%\RenderNotifier`.
-설정(`config.lua`), 보낸 기록(`sent.txt`), 기록(`log.txt`)도 여기에 생깁니다.
+설정(`config.lua`), 카톡 연결 정보(`kakao-token.lua`, 맥은 본인만 읽기 가능), 보낸 기록(`sent.txt`), 기록(`log.txt`)도 여기에 생깁니다.
 
 ## 사용 방법
 
@@ -29,3 +30,12 @@
 - 다빈치가 넘겨주는 값: `job`(작업 ID), `status`(`RenderStarted` / `RenderCompleted`), `error`.
 - 인터넷 전송은 맥·윈도우에 기본으로 있는 `curl` 을 씁니다. 웹훅 주소는 디스코드·슬랙 주소 형식만 받습니다.
 - DaVinci Resolve Studio 21.1(맥)에서 시험했습니다.
+
+## 카톡 연결
+
+- 설정 창의 **카톡 연결하기**를 누르면 브라우저에서 카카오 로그인이 열립니다. 동의항목은 ‘카카오톡 메시지 전송’ 하나뿐입니다.
+- 로그인 후 카카오가 돌려보내는 주소는 `http://localhost:47821/kakao` 입니다. 이 컴퓨터에서 잠깐(최대 3분) 받을 준비를 하므로 연결 코드가 밖으로 나가지 않습니다.
+  맥은 기본 `nc`, 윈도우는 PowerShell 로 받습니다.
+- 받은 열쇠는 `kakao-token.lua` 에만 저장하고, 만료 전에 알아서 갱신합니다. 두 달 넘게 쓰지 않거나 카카오에서 연결을 끊으면 다시 연결하라고 화면 알림을 띄웁니다.
+- 카카오 메시지 API 한도 때문에 나에게 보내기는 하루 20통 안팎에서 막힐 수 있습니다.
+- 맥 화면 알림은 ‘스크립트 편집기’ 이름으로 뜹니다. 시스템 설정 › 알림 › 스크립트 편집기에서 알림을 허용해야 합니다.

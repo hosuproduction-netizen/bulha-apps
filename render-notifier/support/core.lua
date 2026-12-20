@@ -64,7 +64,17 @@ M.defaults = {
   discord = "",           -- 디스코드 웹훅 주소
   slack = "",             -- 슬랙 웹훅 주소
   progressMinutes = 10,   -- 이보다 긴 렌더만 50%·90% 알림 (0이면 안 보냄)
+  kakao = false,          -- 카톡(나에게 보내기)
 }
+
+--- 카톡 연결 기능 (kakao.lua). 없으면 nil.
+function M.kakao()
+  if M._kakao == nil then
+    local ok, make = pcall(dofile, M.path("kakao.lua"))
+    M._kakao = ok and make(M) or false
+  end
+  return M._kakao or nil
+end
 
 local function serialize(value, indent)
   indent = indent or ""
@@ -239,6 +249,16 @@ function M.send(cfg, kind, title, body)
   end
   if cfg.slack ~= "" and M.validSlack(cfg.slack) then
     results.slack = curlPost(cfg.slack, '{"text":' .. jsonString(text) .. '}')
+  end
+  if cfg.kakao then
+    local kakao = M.kakao()
+    if kakao then
+      local ok, why = kakao.send(text)
+      results.kakao = ok
+      if why == "expired" or why == "not_connected" then
+        M.desktop("⚠️ 렌더 알리미", "카톡 연결이 끊겼습니다. 워크스페이스 › 스크립트 › 렌더 알리미 설정에서 다시 연결해 주십시오.", false)
+      end
+    end
   end
   local parts = {}
   for k, v in pairs(results) do parts[#parts + 1] = k .. "=" .. tostring(v) end

@@ -21,6 +21,7 @@ local app = fu or fusion or (resolve and resolve:Fusion())
 local ui = app.UIManager
 local disp = bmd.UIDispatcher(ui)
 local cfg = core.loadConfig()
+local kakao = core.kakao()
 
 local function heading(text)
   return ui:Label{ Text = "<b>" .. text .. "</b>", Weight = 0 }
@@ -29,7 +30,7 @@ end
 local win = disp:AddWindow({
   ID = "RenderNotifier",
   WindowTitle = "렌더 알리미 설정",
-  Geometry = { 240, 160, 560, 560 },
+  Geometry = { 240, 120, 560, 680 },
 }, ui:VGroup{
   Spacing = 8,
   heading("알림 받을 곳"),
@@ -40,7 +41,16 @@ local win = disp:AddWindow({
   ui:LineEdit{ ID = "discord", Text = cfg.discord, PlaceholderText = "https://discord.com/api/webhooks/…", Weight = 0 },
   ui:Label{ Text = "슬랙 웹훅 주소 (선택)", Weight = 0 },
   ui:LineEdit{ ID = "slack", Text = cfg.slack, PlaceholderText = "https://hooks.slack.com/services/…", Weight = 0 },
-  ui:Label{ Text = "카톡 알림은 다음 버전에서 연결할 수 있습니다.", Weight = 0, Enabled = false },
+  ui:VGap(4),
+  ui:HGroup{ Weight = 0,
+    ui:CheckBox{ ID = "kakao", Text = "카톡으로 받기 (내 카톡으로만)", Checked = cfg.kakao },
+    ui:Label{ ID = "kakaoState", Text = "", Alignment = { AlignRight = true, AlignVCenter = true } },
+  },
+  ui:HGroup{ Weight = 0,
+    ui:Button{ ID = "kakaoConnect", Text = "카톡 연결하기" },
+    ui:Button{ ID = "kakaoDisconnect", Text = "연결 끊기" },
+  },
+  ui:Label{ WordWrap = true, Weight = 0, Text = "카카오 로그인 화면에서는 ‘카카오톡 메시지 전송’ 하나에만 동의합니다. 연결 정보는 이 컴퓨터에만 저장됩니다." },
   ui:VGap(8),
   heading("진행률 알림"),
   ui:HGroup{ Weight = 0,
@@ -73,6 +83,7 @@ local function readForm()
     discord = (items.discord.Text or ""):gsub("^%s+", ""):gsub("%s+$", ""),
     slack = (items.slack.Text or ""):gsub("^%s+", ""):gsub("%s+$", ""),
     progressMinutes = tonumber(items.progress.Value) or 0,
+    kakao = items.kakao.Checked,
   }
 end
 
@@ -81,6 +92,9 @@ local function problem(form)
   if form.discord ~= "" and not core.validDiscord(form.discord) then
     return "디스코드 웹훅 주소가 올바르지 않습니다. https://discord.com/api/webhooks/ 로 시작해야 합니다."
   end
+  if form.kakao and not (kakao and kakao.connected()) then
+    return "카톡으로 받으려면 먼저 ‘카톡 연결하기’를 눌러 주십시오."
+  end
   if form.slack ~= "" and not core.validSlack(form.slack) then
     return "슬랙 웹훅 주소가 올바르지 않습니다. https://hooks.slack.com/services/ 로 시작해야 합니다."
   end
@@ -88,6 +102,34 @@ local function problem(form)
 end
 
 local function say(text) items.message.Text = text end
+
+local function showKakao()
+  local on = kakao and kakao.connected()
+  items.kakaoState.Text = on and "✓ 연결됨" or "연결 안 됨"
+  items.kakaoConnect.Text = on and "다시 연결하기" or "카톡 연결하기"
+  items.kakaoDisconnect.Enabled = on and true or false
+end
+
+function win.On.kakaoConnect.Clicked(ev)
+  if not kakao then say("카톡 기능 파일(kakao.lua)이 없습니다. 설치 파일을 다시 실행해 주십시오.") return end
+  say("브라우저에서 카카오 로그인을 마쳐 주십시오. 3분 동안 기다립니다…")
+  local ok, why = kakao.connect()
+  if not ok then say(why) showKakao() return end
+  items.kakao.Checked = true
+  local form = readForm()
+  core.saveConfig(form)
+  local sent = kakao.send("🔔 렌더 알리미가 연결됐습니다.\n렌더가 끝나면 여기로 알려 드립니다.")
+  say(sent and "카톡을 연결했습니다. 카톡에 연결 안내 메시지가 왔는지 확인해 주십시오." or "연결은 됐지만 시험 메시지를 보내지 못했습니다. 잠시 뒤 ‘시험 알림 보내기’를 눌러 주십시오.")
+  showKakao()
+end
+
+function win.On.kakaoDisconnect.Clicked(ev)
+  if kakao then kakao.disconnect() end
+  items.kakao.Checked = false
+  core.saveConfig(readForm())
+  say("카톡 연결을 끊었습니다. 이 컴퓨터에 저장된 연결 정보도 지웠습니다.")
+  showKakao()
+end
 
 function win.On.save.Clicked(ev)
   local form = readForm()
@@ -100,14 +142,14 @@ function win.On.test.Clicked(ev)
   local form = readForm()
   local bad = problem(form)
   if bad then say(bad) return end
-  if not form.desktop and not form.sound and form.discord == "" and form.slack == "" then
+  if not form.desktop and not form.sound and form.discord == "" and form.slack == "" and not form.kakao then
     say("켜 둔 알림이 없습니다.")
     return
   end
   say("보내는 중…")
   local results = core.send(form, "test", "🔔 렌더 알리미", "시험 알림입니다. 렌더가 끝나면 이렇게 알려 드립니다.")
   local failed = {}
-  local names = { desktop = "화면 알림", sound = "소리", discord = "디스코드", slack = "슬랙" }
+  local names = { desktop = "화면 알림", sound = "소리", discord = "디스코드", slack = "슬랙", kakao = "카톡" }
   for key, ok in pairs(results) do if not ok then failed[#failed + 1] = names[key] or key end end
   if #failed > 0 then say("보내지 못한 곳: " .. table.concat(failed, ", ")) else say("시험 알림을 보냈습니다. 마음에 들면 저장을 누르십시오.") end
 end
@@ -115,6 +157,7 @@ end
 function win.On.close.Clicked(ev) disp:ExitLoop() end
 function win.On.RenderNotifier.Close(ev) disp:ExitLoop() end
 
+showKakao()
 win:Show()
 disp:RunLoop()
 win:Hide()
