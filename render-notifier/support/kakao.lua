@@ -10,7 +10,9 @@ return function(core)
   K.CLIENT_SECRET = "3ReijLqd5IE24R5rsRDhkkwIqgGQPaeY" -- 카카오 앱의 클라이언트 시크릿 (설치형 도구라 숨길 수 없는 값)
   K.PORT = 47821
   K.REDIRECT = "http://localhost:47821/kakao"
-  K.LINK = "https://github.com/hosuproduction-netizen/bulha-apps/tree/main/render-notifier"
+  -- 메시지 버튼: 블하티비 채널 구독 (카카오 앱의 제품 링크 관리에 youtube.com 이 등록돼 있어야 한다)
+  K.LINK = "https://www.youtube.com/@blehaTV?sub_confirmation=1"
+  K.BUTTON = "블하티비 구독하기"
 
   local quote, run, writeFile = core.quote, core.run, core.writeFile
   local curl = core.isWin and "curl.exe" or "/usr/bin/curl"
@@ -148,7 +150,7 @@ return function(core)
     if not t then return false, why end
     local template = '{"object_type":"text","text":' .. core.jsonString(clip(text, 200))
       .. ',"link":{"web_url":' .. core.jsonString(K.LINK) .. ',"mobile_web_url":' .. core.jsonString(K.LINK) .. '}'
-      .. ',"button_title":"렌더 알리미"}'
+      .. ',"button_title":' .. core.jsonString(K.BUTTON) .. '}'
     local body = post("https://kapi.kakao.com/v2/api/talk/memo/default/send", { { "template_object", template } }, t.access_token)
     if field(body, "result_code") == 0 then return true end
     local code = field(body, "code")
