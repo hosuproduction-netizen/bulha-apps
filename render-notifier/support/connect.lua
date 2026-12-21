@@ -12,12 +12,12 @@ return function(core)
 
   -- 슬랙 앱 (Render Notifier). 설치형 도구라 시크릿을 숨길 수 없는 값.
   C.SLACK_CLIENT_ID = "12959670940419.12967850943633"
-  C.SLACK_CLIENT_SECRET = ""
+  C.SLACK_CLIENT_SECRET = "c1877ef08ac3785e24dba28fa0af1190"
   C.SLACK_REDIRECT = "https://hosuproduction-netizen.github.io/bulha-apps/render-notifier/connect/"
 
   -- 디스코드 앱. 돌아오는 주소는 이 컴퓨터로 바로.
-  C.DISCORD_CLIENT_ID = ""
-  C.DISCORD_CLIENT_SECRET = ""
+  C.DISCORD_CLIENT_ID = "1584430593939087475"
+  C.DISCORD_CLIENT_SECRET = "tQ-11Z45Dfxjrth4rpjtgo8XI62wJ4_E" -- 설치형 도구라 숨길 수 없는 값
   C.DISCORD_REDIRECT = "http://localhost:47821/discord"
 
   local quote, run, writeFile = core.quote, core.run, core.writeFile
