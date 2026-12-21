@@ -25,6 +25,8 @@
 
 ## 사용 방법
 
+![Deliver › Advanced Settings 의 Trigger script 와 Script](connect/guide-trigger-script.png)
+
 1. Deliver › 렌더 설정 › 고급 설정 맨 아래 **Trigger script at** 을 켭니다.
 2. **Start** 는 진행률(긴 렌더만 50%·90%)과 완료를, **End** 는 완료만 알립니다.
    Start 는 환경설정 › 시스템 › 일반 › 외부 스크립팅 사용이 ‘로컬’이어야 합니다.

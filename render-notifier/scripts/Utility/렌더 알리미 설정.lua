@@ -34,6 +34,7 @@ local function icon(name, size)
   local f = io.open(path, "rb")
   if not f then return "" end
   f:close()
+  if size == 0 then return string.format('<img src="%s">', path) end -- 원래 크기 (안내 그림)
   return string.format('<img src="%s" width="%d" height="%d">', path, size, size)
 end
 
@@ -55,7 +56,7 @@ end
 local win = disp:AddWindow({
   ID = "RenderNotifierSettings",
   WindowTitle = "렌더 알리미 - DaVinci Resolve",
-  Geometry = { 240, 120, 600, 540 },
+  Geometry = { 240, 120, 600, 640 },
 }, ui:VGroup{
   Spacing = 8,
   ui:HGroup{ Weight = 0, Spacing = 10,
@@ -94,6 +95,7 @@ local win = disp:AddWindow({
     "Deliver › Render Settings › <b>Advanced Settings</b>에서 <b>Trigger script</b>를 체크하고,<br>"
     .. "하단 <b>Script</b>에서 <b>렌더 알리미</b>를 선택합니다.<br>"
     .. "Start: 진행률 + 완료 · End: 완료만 &nbsp; <a href=\"" .. HELP .. "\" style=\"color:#7aa7ff\">자세히</a>" },
+  ui:Label{ Text = icon("guide", 0), Weight = 0 },
 
   ui:VGap(0, 1),
   -- 안내·결과 문구: 두 줄까지 들어가도록 버튼과 따로 한 줄을 쓴다.
@@ -274,8 +276,14 @@ function win.On.test.Clicked(ev)
   if #failed > 0 then say("보내지 못한 곳: " .. table.concat(failed, ", "), "#ff8a80") else say("시험 알림을 보냈습니다.", GREEN) end
 end
 
-function win.On.close.Clicked(ev) manual:Hide() disp:ExitLoop() end
-function win.On.RenderNotifierSettings.Close(ev) manual:Hide() disp:ExitLoop() end
+--- 창을 먼저 숨기고 끝낸다 (끝내기가 늦거나 막혀도 창은 바로 닫힌다).
+local function closeAll()
+  manual:Hide()
+  win:Hide()
+  disp:ExitLoop()
+end
+function win.On.close.Clicked(ev) closeAll() end
+function win.On.RenderNotifierSettings.Close(ev) closeAll() end
 
 showServices()
 win:Show()
