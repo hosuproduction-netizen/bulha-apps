@@ -3,16 +3,19 @@
   "apps": {
     "com.hoyeonkim.resolve.exifframe": {
       "name": "EXIF 프레임",
-      "latestVersion": "0.8.54",
+      "latestVersion": "0.9.0",
       "minimumVersion": "",
       "releasedAt": "2026-12-19",
-      "downloadUrl": "https://github.com/hosuproduction-netizen/bulha-apps/releases/download/exifframe-v0.8.54/EXIF-Frame-0.8.54.pkg",
-      "releaseNotesUrl": "https://github.com/hosuproduction-netizen/bulha-apps/releases/tag/exifframe-v0.8.54",
+      "downloadUrl": "https://github.com/hosuproduction-netizen/bulha-apps/releases/download/exifframe-v0.9.0/EXIF-Frame-0.9.0.pkg",
+      "downloads": {
+        "darwin": "https://github.com/hosuproduction-netizen/bulha-apps/releases/download/exifframe-v0.9.0/EXIF-Frame-0.9.0.pkg",
+        "win32": "https://github.com/hosuproduction-netizen/bulha-apps/releases/download/exifframe-v0.9.0/EXIF-Frame-0.9.0-windows-setup.exe"
+      },
+      "releaseNotesUrl": "https://github.com/hosuproduction-netizen/bulha-apps/releases/tag/exifframe-v0.9.0",
       "notes": [
-        "다빈치에서 보고 있는 사진을 바로 가져옵니다 (Resolve 21.2 이상)",
-        "라이브 모드 — 색을 만지면 미리보기가 따라옵니다",
-        "확대·축소와 슬라이더 반응이 부드러워졌습니다",
-        "긴 렌즈 이름이 겹치던 문제를 고쳤습니다"
+        "윈도우에서도 쓸 수 있어요",
+        "프레임 글꼴을 Pretendard로 통일해 맥·윈도우에서 같은 모양으로 나와요",
+        "윈도우에서는 TIFF 원본을 리졸브에 올린 뒤 \"다빈치에서 가져오기\"를 써 주세요"
       ]
     },
     "com.hoyeonkim.stillboard": {
