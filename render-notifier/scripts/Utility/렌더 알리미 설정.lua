@@ -54,13 +54,13 @@ end
 
 local win = disp:AddWindow({
   ID = "RenderNotifierSettings",
-  WindowTitle = "렌더 알리미 설정",
+  WindowTitle = "렌더 알리미 - DaVinci Resolve",
   Geometry = { 240, 120, 600, 540 },
 }, ui:VGroup{
   Spacing = 8,
   ui:HGroup{ Weight = 0, Spacing = 10,
     ui:Label{ Text = icon("app", 32), Weight = 0, MinimumSize = { 34, 34 }, MaximumSize = { 34, 34 } },
-    ui:Label{ Text = "<b>렌더 알리미</b>", Weight = 1, StyleSheet = "color: " .. WHITE .. "; font-size: 15px;" },
+    ui:Label{ Text = "<b>렌더 알리미</b> - DaVinci Resolve", Weight = 1, StyleSheet = "color: " .. WHITE .. "; font-size: 15px;" },
   },
 
   heading("이 컴퓨터"),
@@ -91,7 +91,8 @@ local win = disp:AddWindow({
 
   heading("사용 방법"),
   ui:Label{ Weight = 0, StyleSheet = "color: " .. GREY .. ";", OpenExternalLinks = true, Text =
-    "Deliver › 렌더 설정 › 고급 설정 › <b>Trigger script at</b> 켜기 → Script: <b>렌더 알리미</b><br>"
+    "Deliver › Render Settings › <b>Advanced Settings</b>에서 <b>Trigger script</b>를 체크하고,<br>"
+    .. "하단 <b>Script</b>에서 <b>렌더 알리미</b>를 선택합니다.<br>"
     .. "Start: 진행률 + 완료 · End: 완료만 &nbsp; <a href=\"" .. HELP .. "\" style=\"color:#7aa7ff\">자세히</a>" },
 
   ui:VGap(0, 1),
