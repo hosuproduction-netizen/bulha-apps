@@ -47,15 +47,15 @@ local function serviceRow(id, name)
     ui:Label{ Text = icon(id, 22), Weight = 0, MinimumSize = { 26, 26 }, MaximumSize = { 26, 26 } },
     ui:Label{ Text = "<b>" .. name .. "</b>", Weight = 0, MinimumSize = { 70, 0 }, StyleSheet = "color: " .. WHITE .. ";" },
     ui:Label{ ID = id .. "State", Text = "", Weight = 1 },
-    ui:Button{ ID = id .. "Connect", Text = "연결하기", Weight = 0, MinimumSize = { 96, 0 } },
-    ui:Button{ ID = id .. "Disconnect", Text = "끊기", Weight = 0, MinimumSize = { 56, 0 } },
+    ui:Button{ ID = id .. "Connect", Text = "연결하기", Weight = 0, MinimumSize = { 90, 0 } },
+    ui:Button{ ID = id .. "Disconnect", Text = "끊기", Weight = 0, MinimumSize = { 60, 0 } },
   }
 end
 
 local win = disp:AddWindow({
   ID = "RenderNotifier",
   WindowTitle = "렌더 알리미 설정",
-  Geometry = { 240, 120, 540, 560 },
+  Geometry = { 240, 120, 640, 500 },
 }, ui:VGroup{
   Spacing = 8,
   ui:HGroup{ Weight = 0, Spacing = 10,
@@ -78,7 +78,7 @@ local win = disp:AddWindow({
   serviceRow("discord", "디스코드"),
   serviceRow("kakao", "카카오톡"),
   ui:HGroup{ Weight = 0,
-    ui:Label{ Text = "연결하기를 누르면 브라우저에서 로그인하고 받을 곳을 고릅니다.", Weight = 1, StyleSheet = "color: " .. GREY .. "; font-size: 11px;" },
+    ui:Label{ Text = "브라우저에서 로그인하고 받을 곳을 고릅니다.", Weight = 1, StyleSheet = "color: " .. GREY .. "; font-size: 11px;" },
     ui:Button{ ID = "manualToggle", Text = "주소 직접 넣기", Flat = true, Weight = 0, StyleSheet = "color: #7aa7ff;" },
   },
   -- 웹훅 주소 직접 넣기 (평소에는 숨김)
@@ -97,7 +97,7 @@ local win = disp:AddWindow({
 
   heading("진행률 알림"),
   ui:HGroup{ Weight = 0, Spacing = 8,
-    ui:SpinBox{ ID = "progress", Minimum = 0, Maximum = 600, Value = cfg.progressMinutes, Suffix = " 분", Weight = 0, MinimumSize = { 80, 0 } },
+    ui:SpinBox{ ID = "progress", Minimum = 0, Maximum = 600, Value = cfg.progressMinutes, Suffix = " 분", Weight = 0, MinimumSize = { 100, 0 }, MaximumSize = { 100, 100 } },
     ui:Label{ Text = "보다 긴 렌더만 50%·90%에서 알립니다 (0: 끄기)", Weight = 1 },
   },
 
@@ -110,7 +110,7 @@ local win = disp:AddWindow({
   ui:HGroup{ Weight = 0, Spacing = 10,
     ui:Button{ ID = "test", Text = "시험 알림 보내기", Weight = 0 },
     ui:Label{ ID = "message", Text = "", Weight = 1, WordWrap = true },
-    ui:Button{ ID = "close", Text = "닫기", Weight = 0, MinimumSize = { 70, 0 } },
+    ui:Button{ ID = "close", Text = "닫기", Weight = 0, MinimumSize = { 80, 0 } },
   },
 })
 
