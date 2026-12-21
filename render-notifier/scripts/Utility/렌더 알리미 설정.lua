@@ -84,8 +84,9 @@ local win = disp:AddWindow({
 
   heading("진행률 알림"),
   ui:HGroup{ Weight = 0, Spacing = 8,
-    ui:SpinBox{ ID = "progress", Minimum = 0, Maximum = 600, Value = cfg.progressMinutes, Suffix = " 분", Weight = 0, MinimumSize = { 90, 0 } },
-    ui:Label{ Text = "보다 긴 렌더만 50%·90%에서 알립니다 (0: 끄기)", Weight = 1 },
+    ui:Label{ Text = "50%·90%에서도 알리기:", Weight = 0 },
+    ui:ComboBox{ ID = "progress", Weight = 0, MinimumSize = { 150, 0 } },
+    ui:HGap(0, 1),
   },
 
   heading("사용 방법"),
@@ -156,9 +157,25 @@ end
 
 function win.On.desktop.Clicked(ev) cfg.desktop = items.desktop.Checked save() say("저장했습니다.", GREEN) end
 function win.On.sound.Clicked(ev) cfg.sound = items.sound.Checked save() say("저장했습니다.", GREEN) end
-function win.On.progress.ValueChanged(ev)
-  cfg.progressMinutes = tonumber(items.progress.Value) or 0
-  save()
+-- 진행률 알림 기준: 고르는 목록 (예전에 다른 값을 넣었으면 그 값도 넣어 둔다)
+local progressChoices = { 0, 5, 10, 20, 30, 60 }
+do
+  local known = false
+  for _, m in ipairs(progressChoices) do if m == cfg.progressMinutes then known = true end end
+  if not known then table.insert(progressChoices, cfg.progressMinutes) table.sort(progressChoices) end
+  for i, m in ipairs(progressChoices) do
+    items.progress:AddItem(m == 0 and "끄기" or (m .. "분 넘는 렌더만"))
+    if m == cfg.progressMinutes then items.progress.CurrentIndex = i - 1 end
+  end
+end
+
+function win.On.progress.CurrentIndexChanged(ev)
+  local m = progressChoices[(tonumber(items.progress.CurrentIndex) or 0) + 1]
+  if m and m ~= cfg.progressMinutes then
+    cfg.progressMinutes = m
+    save()
+    say(m == 0 and "진행률 알림을 껐습니다." or (m .. "분 넘는 렌더는 50%·90%에서도 알립니다."), GREEN)
+  end
 end
 
 -- ── 슬랙 · 디스코드 ─────────────────────────────────────
