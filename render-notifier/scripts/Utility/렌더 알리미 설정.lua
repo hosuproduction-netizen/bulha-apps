@@ -22,6 +22,7 @@ local ui = app.UIManager
 local disp = bmd.UIDispatcher(ui)
 local cfg = core.loadConfig()
 local kakao = core.kakao()
+local connect = core.connect()
 
 local function heading(text)
   return ui:Label{ Text = "<b>" .. text .. "</b>", Weight = 0 }
@@ -37,10 +38,16 @@ local win = disp:AddWindow({
   ui:CheckBox{ ID = "desktop", Text = "화면 알림", Checked = cfg.desktop, Weight = 0 },
   ui:CheckBox{ ID = "sound", Text = "완료·실패 때 소리", Checked = cfg.sound, Weight = 0 },
   ui:VGap(4),
-  ui:Label{ Text = "디스코드 웹훅 주소 (선택)", Weight = 0 },
-  ui:LineEdit{ ID = "discord", Text = cfg.discord, PlaceholderText = "https://discord.com/api/webhooks/…", Weight = 0 },
-  ui:Label{ Text = "슬랙 웹훅 주소 (선택)", Weight = 0 },
-  ui:LineEdit{ ID = "slack", Text = cfg.slack, PlaceholderText = "https://hooks.slack.com/services/…", Weight = 0 },
+  ui:Label{ Text = "디스코드 (선택) — 연결하기를 누르거나 웹훅 주소를 넣습니다", Weight = 0 },
+  ui:HGroup{ Weight = 0,
+    ui:LineEdit{ ID = "discord", Text = cfg.discord, PlaceholderText = "https://discord.com/api/webhooks/…" },
+    ui:Button{ ID = "discordConnect", Text = "디스코드 연결하기", Weight = 0 },
+  },
+  ui:Label{ Text = "슬랙 (선택) — 연결하기를 누르거나 웹훅 주소를 넣습니다", Weight = 0 },
+  ui:HGroup{ Weight = 0,
+    ui:LineEdit{ ID = "slack", Text = cfg.slack, PlaceholderText = "https://hooks.slack.com/services/…" },
+    ui:Button{ ID = "slackConnect", Text = "슬랙 연결하기", Weight = 0 },
+  },
   ui:VGap(4),
   ui:HGroup{ Weight = 0,
     ui:CheckBox{ ID = "kakao", Text = "카톡으로 받기 (내 카톡으로만)", Checked = cfg.kakao },
@@ -122,6 +129,23 @@ function win.On.kakaoConnect.Clicked(ev)
   say(sent and "카톡을 연결했습니다. 카톡에 연결 안내 메시지가 왔는지 확인해 주십시오." or "연결은 됐지만 시험 메시지를 보내지 못했습니다. 잠시 뒤 ‘시험 알림 보내기’를 눌러 주십시오.")
   showKakao()
 end
+
+--- 슬랙·디스코드 연결하기: 브라우저에서 채널을 고르면 웹훅 주소를 받아 칸에 넣고 저장한다.
+local function connectService(name, field, run)
+  if not connect then say("연결 기능 파일(connect.lua)이 없습니다. 설치 파일을 다시 실행해 주십시오.") return end
+  say("브라우저에서 " .. name .. " 로그인 후 알림 받을 채널을 골라 주십시오. 3분 동안 기다립니다…")
+  local url, detail = run()
+  if not url then say(detail) return end
+  items[field].Text = url
+  core.saveConfig(readForm())
+  local where = (detail and detail ~= "") and (" (" .. detail .. ")") or ""
+  local sent = core.send({ [field] = url, discord = field == "discord" and url or "", slack = field == "slack" and url or "" },
+    "test", "🔔 렌더 알리미", "렌더 알리미가 연결되었습니다. 렌더가 끝나면 여기로 알려 드립니다.")
+  say(name .. "에 연결했습니다" .. where .. ". " .. (sent[field] and "채널에 연결 안내 메시지가 왔는지 확인해 주십시오." or "안내 메시지는 보내지 못했습니다. ‘시험 알림 보내기’로 확인해 주십시오."))
+end
+
+function win.On.slackConnect.Clicked(ev) connectService("슬랙", "slack", function() return connect.slack() end) end
+function win.On.discordConnect.Clicked(ev) connectService("디스코드", "discord", function() return connect.discord() end) end
 
 function win.On.kakaoDisconnect.Clicked(ev)
   if kakao then kakao.disconnect() end

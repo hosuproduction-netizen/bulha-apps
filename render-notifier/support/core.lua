@@ -67,6 +67,15 @@ M.defaults = {
   kakao = false,          -- 카톡(나에게 보내기)
 }
 
+--- 연결하기 공통 기능 (connect.lua: 로그인 받기, 슬랙·디스코드). 없으면 nil.
+function M.connect()
+  if M._connect == nil then
+    local ok, make = pcall(dofile, M.path("connect.lua"))
+    M._connect = ok and make(M) or false
+  end
+  return M._connect or nil
+end
+
 --- 카톡 연결 기능 (kakao.lua). 없으면 nil.
 function M.kakao()
   if M._kakao == nil then

@@ -15,7 +15,7 @@ foreach ($dir in @("$scripts\Deliver", "$scripts\Utility", $support)) {
 
 Copy-Item -Force "$here\files\deliver.lua" "$scripts\Deliver\렌더 알리미.lua"
 Copy-Item -Force "$here\files\settings.lua" "$scripts\Utility\렌더 알리미 설정.lua"
-foreach ($name in @("core.lua", "watcher.lua", "kakao.lua")) {
+foreach ($name in @("core.lua", "watcher.lua", "kakao.lua", "connect.lua")) {
   Copy-Item -Force "$here\files\$name" "$support\$name"
 }
 

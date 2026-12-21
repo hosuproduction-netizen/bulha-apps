@@ -12,6 +12,8 @@
 | `support/core.lua` | `RenderNotifier` 폴더 | 설정, 메시지, 알림 보내기 |
 | `support/watcher.lua` | `RenderNotifier` 폴더 | 렌더 동안 진행률을 지켜보는 스크립트 |
 | `support/kakao.lua` | `RenderNotifier` 폴더 | 카톡 연결과 나에게 보내기 |
+| `support/connect.lua` | `RenderNotifier` 폴더 | 연결하기 공통(로그인 받기), 슬랙·디스코드 연결 |
+| `connect/index.html` | GitHub Pages | 슬랙 로그인 뒤 이 컴퓨터로 넘겨 주는 중계 페이지 |
 
 `RenderNotifier` 폴더: 맥 `~/Library/Application Support/RenderNotifier`, 윈도우 `%APPDATA%\RenderNotifier`.
 설정(`config.lua`), 카톡 연결 정보(`kakao-token.lua`, 맥은 본인만 읽기 가능), 보낸 기록(`sent.txt`), 기록(`log.txt`)도 여기에 생깁니다.
@@ -34,6 +36,13 @@
 - 다빈치가 넘겨주는 값: `job`(작업 ID), `status`(`RenderStarted` / `RenderCompleted`), `error`.
 - 인터넷 전송은 맥·윈도우에 기본으로 있는 `curl` 을 씁니다. 웹훅 주소는 디스코드·슬랙 주소 형식만 받습니다.
 - DaVinci Resolve Studio 21.1(맥)에서 시험했습니다.
+
+## 슬랙·디스코드 연결하기
+
+- 설정 창의 **슬랙 연결하기** / **디스코드 연결하기**를 누르면 브라우저에서 로그인하고 알림 받을 채널을 고릅니다. 웹훅 주소는 자동으로 받아 설정에 저장합니다. 주소를 직접 붙여 넣어도 됩니다.
+- 디스코드는 `http://localhost:47821/discord` 로 바로 돌아옵니다 (권한: `webhook.incoming`).
+- 슬랙은 돌아오는 주소가 https 여야 해서 `https://hosuproduction-netizen.github.io/bulha-apps/render-notifier/connect/` 를 거쳐 `http://localhost:47821/slack` 으로 넘어옵니다 (권한: `incoming-webhook`). 이 페이지는 받은 코드를 그대로 이 컴퓨터로 넘길 뿐 저장하지 않습니다.
+- 연결 결과는 브라우저 화면에 `http://localhost:47822/result` 로 한 번 알려 줍니다. 카톡 연결도 같은 화면을 씁니다.
 
 ## 카톡 연결
 
