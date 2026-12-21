@@ -6,3 +6,5 @@ exifframe/**/*.node
 exifframe/output/
 exifframe/Korean.isl
 render-notifier/install/*.zip
+render-notifier/dist/
+render-notifier/build/

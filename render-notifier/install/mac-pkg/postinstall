@@ -1,0 +1,26 @@
+#!/bin/bash
+# 렌더 알리미 pkg 설치 뒤: 지금 로그인한 사용자의 다빈치 스크립트 폴더와 RenderNotifier 폴더에 복사한다.
+# 설치기는 root 로 돌기 때문에, 복사한 파일을 그 사용자 것으로 돌려놓는다.
+set -e
+here="$(cd "$(dirname "$0")" && pwd)/files"
+user="$(stat -f%Su /dev/console)"
+if [ -z "$user" ] || [ "$user" = "root" ] || [ "$user" = "loginwindow" ]; then user="${USER:-}"; fi
+home="$(dscl . -read "/Users/$user" NFSHomeDirectory 2>/dev/null | awk '{print $2}')"
+[ -d "$home" ] || { echo "사용자 폴더를 찾지 못했습니다: $user" >&2; exit 1; }
+
+scripts="$home/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts"
+support="$home/Library/Application Support/RenderNotifier"
+mkdir -p "$scripts/Deliver" "$scripts/Utility" "$support/icons"
+cp "$here/deliver.lua" "$scripts/Deliver/렌더 알리미.lua"
+cp "$here/settings.lua" "$scripts/Utility/렌더 알리미 설정.lua"
+cp "$here/core.lua" "$here/watcher.lua" "$here/kakao.lua" "$here/connect.lua" "$support/"
+cp "$here/icons/"*.png "$support/icons/"
+
+group="$(id -gn "$user" 2>/dev/null || echo staff)"
+chown "$user:$group" "$scripts/Deliver/렌더 알리미.lua" "$scripts/Utility/렌더 알리미 설정.lua"
+chown -R "$user:$group" "$support"
+for d in "$home/Library/Application Support/Blackmagic Design" "$home/Library/Application Support/Blackmagic Design/DaVinci Resolve" \
+         "$home/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion" "$scripts" "$scripts/Deliver" "$scripts/Utility"; do
+  [ "$(stat -f%Su "$d")" = "root" ] && chown "$user:$group" "$d"
+done
+exit 0

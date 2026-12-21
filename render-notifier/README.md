@@ -7,9 +7,16 @@
 
 [릴리스](https://github.com/hosuproduction-netizen/bulha-apps/releases/tag/render-notifier-v1.0.0)에서 받습니다.
 
-- **맥**: `RenderNotifier-Mac.zip` 압축을 풀고 `install-mac.command` 를 마우스 오른쪽 클릭 → 열기. 화면 알림은 시스템 설정 › 알림 › 스크립트 편집기에서 허용합니다.
-- **윈도우**: `RenderNotifier-Windows.zip` 압축을 풀고 `install-windows.bat` 실행 (‘Windows의 PC 보호’ 창이 뜨면 추가 정보 → 실행).
+- **맥**: `RenderNotifier-<버전>.pkg` 를 열어 설치합니다. 화면 알림은 시스템 설정 › 알림 › 스크립트 편집기에서 허용합니다.
+- **윈도우**: `RenderNotifier-Setup-<버전>.exe` 를 실행합니다 (‘Windows의 PC 보호’ 창이 뜨면 추가 정보 → 실행). 제거는 설정 › 앱에서 합니다.
 - 설치한 뒤 다빈치 리졸브를 다시 켭니다. DaVinci Resolve Studio 에서 동작합니다.
+
+## 배포 파일 만들기
+
+- 버전은 `VERSION` 파일 하나에 적습니다.
+- **윈도우**: `render-notifier-v<버전>` 릴리스를 Publish 하면 GitHub Actions(`render-notifier-windows.yml`)가 NSIS 로 setup.exe 를 만들어 릴리스에 붙입니다. 직접 만들려면 `install/make-windows-setup.sh` (makensis 필요).
+- **맥**: 맥에서 `install/make-mac-pkg.sh` 를 실행합니다. Developer ID Installer 인증서로 서명하고 `notary` 공증 프로필로 공증까지 합니다. 결과는 `dist/` 에 생깁니다.
+- 압축 묶음(zip)이 필요하면 `install/make-windows-zip.sh`, `install/make-mac-zip.sh`.
 
 ## 들어 있는 것
 

@@ -1,0 +1,53 @@
+name: 렌더 알리미 — Windows 설치 파일
+
+# render-notifier-v1.2.3 같은 릴리스를 만들면 setup.exe를 빌드해서 그 릴리스에 붙입니다.
+# render-notifier/ 아래 파일이 바뀌면 시험 빌드만 하고 결과는 Actions 화면에 남깁니다.
+on:
+  release:
+    types: [published]
+  push:
+    branches: [main]
+    paths: ["render-notifier/**", ".github/workflows/render-notifier-windows.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    if: github.event_name != 'release' || startsWith(github.event.release.tag_name, 'render-notifier-v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 버전 확인
+        id: version
+        run: |
+          version=$(tr -d '[:space:]' < render-notifier/VERSION)
+          if [ "${{ github.event_name }}" = "release" ]; then
+            tag="${{ github.event.release.tag_name }}"
+            if [ "${tag#render-notifier-v}" != "$version" ]; then
+              echo "태그 버전(${tag#render-notifier-v})과 VERSION 파일($version)이 다릅니다." >&2; exit 1
+            fi
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "버전: $version"
+
+      - name: NSIS 준비
+        run: sudo apt-get update -q && sudo apt-get install -y -q nsis
+
+      - name: setup.exe 빌드
+        run: |
+          render-notifier/install/make-windows-setup.sh
+          ls -l render-notifier/dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: render-notifier-windows-setup
+          path: render-notifier/dist/*.exe
+
+      - name: 릴리스에 붙이기
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" render-notifier/dist/*.exe --clobber
