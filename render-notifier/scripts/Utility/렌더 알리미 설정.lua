@@ -95,9 +95,11 @@ local win = disp:AddWindow({
     .. "Start: 진행률 + 완료 · End: 완료만 &nbsp; <a href=\"" .. HELP .. "\" style=\"color:#7aa7ff\">자세히</a>" },
 
   ui:VGap(0, 1),
+  -- 안내·결과 문구: 두 줄까지 들어가도록 버튼과 따로 한 줄을 쓴다.
+  ui:Label{ ID = "message", Text = "", Weight = 0, WordWrap = true, MinimumSize = { 0, 36 } },
   ui:HGroup{ Weight = 0, Spacing = 10,
     ui:Button{ ID = "test", Text = "시험 알림 보내기", Weight = 0 },
-    ui:Label{ ID = "message", Text = "", Weight = 1, WordWrap = true, MinimumSize = { 80, 0 } },
+    ui:HGap(0, 1),
     ui:Button{ ID = "close", Text = "닫기", Weight = 0, MinimumSize = { 64, 0 } },
   },
 })
@@ -182,7 +184,7 @@ end
 
 local function connectService(id, name, run)
   if not connect then say("연결 기능 파일(connect.lua)이 없습니다. 설치 파일을 다시 실행해 주십시오.", "#ff8a80") return end
-  say("브라우저에서 " .. name .. " 로그인 후 받을 채널을 골라 주십시오. 3분 동안 기다립니다…")
+  say("브라우저에서 " .. name .. " 로그인 후 받을 채널을 골라 주십시오. (3분 동안 기다립니다)")
   local url, detail = run()
   if not url then say(detail, "#ff8a80") return end
   cfg[id] = url
@@ -210,7 +212,7 @@ end
 
 function win.On.kakaoConnect.Clicked(ev)
   if not kakao then say("카톡 기능 파일(kakao.lua)이 없습니다. 설치 파일을 다시 실행해 주십시오.", "#ff8a80") return end
-  say("브라우저에서 카카오 로그인 후 ‘카카오톡 메시지 전송’에 동의해 주십시오. 3분 동안 기다립니다…")
+  say("브라우저에서 카카오 로그인 후 ‘카카오톡 메시지 전송’에 동의해 주십시오. (3분 동안 기다립니다)")
   local ok, why = kakao.connect()
   if not ok then say(why, "#ff8a80") showServices() return end
   cfg.kakao = true
