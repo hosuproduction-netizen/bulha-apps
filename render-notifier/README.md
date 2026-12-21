@@ -1,7 +1,15 @@
-# 렌더 알리미 (개발 중)
+# 렌더 알리미 - DaVinci Resolve
 
 다빈치 리졸브 렌더가 끝나면 화면 알림·소리·디스코드·슬랙·카톡(나에게 보내기)으로 알려 주는 스크립트입니다.
 따로 켜 두는 앱 없이 다빈치 스크립트만으로 동작합니다.
+
+## 설치
+
+[릴리스](https://github.com/hosuproduction-netizen/bulha-apps/releases/tag/render-notifier-v1.0.0)에서 받습니다.
+
+- **맥**: `RenderNotifier-Mac.zip` 압축을 풀고 `install-mac.command` 를 마우스 오른쪽 클릭 → 열기. 화면 알림은 시스템 설정 › 알림 › 스크립트 편집기에서 허용합니다.
+- **윈도우**: `RenderNotifier-Windows.zip` 압축을 풀고 `install-windows.bat` 실행 (‘Windows의 PC 보호’ 창이 뜨면 추가 정보 → 실행).
+- 설치한 뒤 다빈치 리졸브를 다시 켭니다. DaVinci Resolve Studio 에서 동작합니다.
 
 ## 들어 있는 것
 
@@ -21,7 +29,7 @@
 
 ## 윈도우 설치
 
-`install/make-windows-zip.sh` 로 `RenderNotifier-Windows.zip` 을 만듭니다. 압축을 풀고 `install-windows.bat` 을 실행하면 위 위치에 복사합니다.
+`install/make-windows-zip.sh`, `install/make-mac-zip.sh` 로 설치 묶음을 만듭니다. 압축을 풀고 `install-windows.bat` 을 실행하면 위 위치에 복사합니다.
 
 ## 사용 방법
 

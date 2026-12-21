@@ -36,6 +36,7 @@ https://raw.githubusercontent.com/hosuproduction-netizen/bulha-apps/main/update.
 ```
 exifframe-v0.8.54
 geulkkol-v3.11.0
+render-notifier-v1.0.0
 ```
 
 서명·공증한 `.pkg`를 그 릴리스에 첨부하고, `update.json`의
