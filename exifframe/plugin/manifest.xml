@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BlackmagicDesign>
+  <Plugin>
+    <Id>com.hoyeonkim.resolve.exifframe</Id>
+    <Name>EXIF 프레임</Name>
+    <Version>0.9.0</Version>
+    <Description>Resolve 출력 폴더와 외부 사진 폴더를 탐색하고 EXIF 프레임을 준비합니다.</Description>
+    <FilePath>main.js</FilePath>
+  </Plugin>
+</BlackmagicDesign>

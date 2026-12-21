@@ -57,3 +57,11 @@ geulkkol-v3.11.0
 - `clipimage-v1.2.3` 태그로 릴리스를 만들면 GitHub Actions가 윈도우 `setup.exe`를 빌드해 그 릴리스에 붙입니다. 맥 `.pkg`는 직접 첨부합니다.
 - 태그 버전과 `clipboard-image-insert.lua` 첫 줄의 버전이 다르면 빌드가 멈춥니다.
 - `clipimage/` 아래 파일을 바꿔 올리면 시험 빌드만 돌고, 결과는 Actions 화면에서 받을 수 있습니다.
+
+## EXIF 프레임
+
+`exifframe/plugin/`에 플러그인 소스가, `exifframe/installer.iss`에 윈도우 설치 프로그램 설정이 있습니다.
+
+- `exifframe-v1.2.3` 태그로 릴리스를 만들면 GitHub Actions가 윈도우 `setup.exe`를 빌드해 그 릴리스에 붙입니다. 맥 `.pkg`는 직접 첨부합니다.
+- 태그 버전과 `package.json`·`manifest.xml`의 버전이 다르면 빌드가 멈춥니다.
+- 블랙매직 `WorkflowIntegration.node`는 저장소에 올리지 않습니다. 윈도우 설치 프로그램이 설치할 때 사용자 리졸브의 예제 폴더에서 복사합니다.

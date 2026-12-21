@@ -1,2 +1,7 @@
 clipimage/output/
 clipimage/Korean.isl
+
+# 블랙매직 SDK 바이너리는 저장소에 올리지 않고 설치할 때 사용자 리졸브에서 복사합니다.
+exifframe/**/*.node
+exifframe/output/
+exifframe/Korean.isl

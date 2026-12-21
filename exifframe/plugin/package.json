@@ -1,0 +1,8 @@
+{
+  "name": "exif-frame-studio",
+  "productName": "EXIF 프레임",
+  "version": "0.9.0",
+  "private": true,
+  "description": "White EXIF frame studio and multi-folder image library for DaVinci Resolve",
+  "main": "main.js"
+}

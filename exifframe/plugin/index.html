@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+  <title>EXIF 프레임</title>
+  <link rel="stylesheet" href="css/styles.css?v=0.9.0">
+  <script defer src="renderer.js?v=0.9.0"></script>
+</head>
+<body>
+  <div id="fileDropOverlay" class="file-drop-overlay hidden" aria-hidden="true">
+    <div class="file-drop-card">
+      <span class="file-drop-icon" aria-hidden="true">⇩</span>
+      <strong>사진을 여기에 놓으세요</strong>
+      <span>여러 JPEG·PNG·TIFF 파일을 한 번에 불러올 수 있습니다.</span>
+    </div>
+  </div>
+  <header class="app-header">
+    <div class="brand-block">
+      <div class="app-mark" aria-hidden="true">
+        <img src="assets/app-icon.png" alt="">
+      </div>
+      <div>
+        <div class="eyebrow">DaVinci Resolve Studio</div>
+        <h1>EXIF 프레임</h1>
+        <p id="projectLabel">Resolve 연결 중…</p>
+      </div>
+    </div>
+    <div class="header-copy">사진을 고르고 바로 프레임을 조정하세요.</div>
+    <div class="header-state">
+      <button id="updateBadge" class="update-badge hidden" type="button">
+        <span class="update-badge-dot" aria-hidden="true"></span>
+        <span id="updateBadgeLabel">새 버전</span>
+      </button>
+      <span id="pageBadge" class="badge hidden" aria-hidden="true">PAGE —</span>
+      <button id="blehaTvButton" class="bleha-tv-link header-channel-link" type="button"
+              title="블하티비 YouTube 채널 열기">
+        <img src="assets/youtube-icon.png" alt="" aria-hidden="true">
+        <span>더 많은 다빈치 리졸브 정보는 블하티비에서 확인하세요!</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="legacy-controls hidden" aria-hidden="true">
+    <button id="libraryTabButton" type="button">이미지</button>
+    <button id="presetTabButton" type="button">프레임</button>
+    <button id="favoriteFolderButton" type="button">즐겨찾기</button>
+    <div id="sourceSections"></div>
+    <input id="imageSearchInput" type="search">
+    <select id="sortSelect"><option value="newest">최신순</option></select>
+  </div>
+
+  <section id="libraryView" class="view hidden" aria-hidden="true">
+    <div class="library-content">
+      <section class="library-toolbar">
+        <div class="source-title">
+          <span class="section-eyebrow">RECENT IMPORTS</span>
+          <h2 id="sourceTitle">최근 가져온 사진</h2>
+          <p id="sourcePath">컴퓨터에서 사진을 불러오거나 폴더를 동기화할 수 있습니다.</p>
+        </div>
+        <div class="library-controls">
+          <button id="openSourceButton" class="toolbar-button compact-toolbar-button" disabled>
+            폴더 열기
+          </button>
+          <button id="refreshButton" class="toolbar-button icon-refresh-button" title="사진 목록 새로고침" disabled>
+            ↻
+          </button>
+        </div>
+      </section>
+
+      <section class="library-summary">
+        <div class="library-summary-info">
+          <span id="watchBadge" class="status-pill">감시 대기</span>
+          <span id="imageCount">0개 이미지</span>
+          <span id="exifCount">EXIF 0개</span>
+        </div>
+        <div class="library-selection-actions">
+          <button id="selectAllButton" class="summary-button" type="button">전체 선택</button>
+          <button id="removeSelectedButton" class="summary-button danger" type="button" disabled>
+            목록에서 제거
+          </button>
+        </div>
+        <span id="scanNotice"></span>
+      </section>
+
+      <main class="image-main">
+        <div id="imageEmptyState" class="empty-state">
+          <div class="empty-icon">▧</div>
+          <strong>사진 폴더를 추가해보세요</strong>
+          <span>JPEG와 PNG를 하위 폴더까지 탐색합니다.</span>
+        </div>
+        <div id="imageGrid" class="image-grid" aria-live="polite"></div>
+      </main>
+    </div>
+  </section>
+
+  <section id="presetView" class="view hidden">
+    <div class="preset-toolbar single-frame-toolbar">
+      <div>
+        <span class="section-eyebrow">FRAME</span>
+        <h2>화이트 · 블랙 프레임</h2>
+        <p>두 가지 기본 프레임이 사진 비율에 맞춰 여백과 정보 영역을 구성합니다.</p>
+      </div>
+      <span id="presetCount" class="count-label">0개</span>
+    </div>
+    <main class="preset-main">
+      <div id="presetGrid" class="preset-grid" aria-live="polite"></div>
+      <div id="presetEmptyState" class="empty-state hidden">
+        <strong>검색 결과가 없습니다.</strong>
+        <span>다른 키워드나 필터를 선택해보세요.</span>
+      </div>
+    </main>
+  </section>
+
+  <section id="editorView" class="view">
+    <main class="editor-main">
+      <section class="editor-preview-panel">
+        <div class="editor-heading">
+          <div class="editor-heading-title">
+            <span id="liveBadge" class="live-badge hidden">LIVE</span>
+            <h2 id="editorPresetName">프레임 미리보기</h2>
+          </div>
+          <div class="editor-import-actions">
+            <div class="import-group">
+              <button id="resolvePhotoButton" class="import-group-main"
+                      title="Resolve에서 지금 보고 있는 사진을 그레이딩된 상태로 가져옵니다">
+                <span class="import-group-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false">
+                    <circle cx="12" cy="12" r="8.5"></circle>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </span>
+                <span class="import-group-copy">
+                  <strong>다빈치</strong>
+                  <small>현재 사진 가져오기</small>
+                </span>
+              </button>
+              <button id="liveToggleButton" class="import-group-toggle" aria-pressed="false"
+                      title="Resolve에서 사진을 바꾸거나 색을 만지면 미리보기가 따라 바뀝니다">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span id="liveToggleLabel">라이브</span>
+              </button>
+            </div>
+
+            <div class="import-group">
+              <button id="temporaryFolderButton" class="import-group-main"
+                      title="컴퓨터에서 JPEG·PNG·TIFF 파일을 고릅니다">
+                <span class="import-group-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false">
+                    <rect x="3" y="4" width="18" height="13" rx="2"></rect>
+                    <path d="M8 21h8M12 17v4"></path>
+                  </svg>
+                </span>
+                <span class="import-group-copy">
+                  <strong>내 컴퓨터</strong>
+                  <small>사진 고르기</small>
+                </span>
+              </button>
+              <button id="syncFolderButton" class="import-group-toggle" aria-pressed="false"
+                      title="선택한 폴더의 사진을 계속 감시해 작업 목록에 자동으로 추가합니다">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span id="syncFolderButtonLabel">폴더 감시</span>
+              </button>
+            </div>
+            <span id="editorImageCount" class="count-label"></span>
+          </div>
+        </div>
+        <div class="editor-stage-shell">
+          <div id="editorStage" class="editor-stage" title="드래그로 이동 · 핀치 또는 Ctrl+휠로 확대·축소">
+            <div id="editorPreviewSurface" class="editor-preview-surface">
+              <div id="editorEmptyState" class="editor-empty-state">
+                <span class="editor-empty-icon" aria-hidden="true">⇩</span>
+                <strong>사진을 추가해 프레임 작업을 시작하세요</strong>
+                <span>상단 버튼을 사용하거나 JPEG·PNG·TIFF 파일을 이곳에 드래그앤드롭하세요.</span>
+              </div>
+              <div id="editorLoading" class="preview-loading">미리보기 생성 중…</div>
+              <div id="editorPreviewFrame" class="editor-preview-frame hidden">
+                <canvas id="editorPreviewImage" role="img" aria-label="실제 사진 프레임 미리보기"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="preview-zoom-controls" aria-label="미리보기 확대 축소">
+            <button id="previewZoomOutButton" type="button" title="축소">−</button>
+            <input id="previewZoomControl" type="range" min="40" max="250" step="10" value="100"
+                   aria-label="미리보기 확대 비율">
+            <output id="previewZoomValue">100%</output>
+            <button id="previewZoomInButton" type="button" title="확대">＋</button>
+            <button id="previewZoomFitButton" class="zoom-fit-button" type="button">맞춤</button>
+          </div>
+        </div>
+        <section class="editor-filmstrip" aria-label="선택한 사진 목록">
+          <div class="editor-filmstrip-heading">
+            <span>작업 사진 <strong id="editorFilmstripCount"></strong></span>
+            <div class="editor-filmstrip-actions">
+              <button id="editorToggleSelectionButton" class="text-button" type="button">전체 선택 해제</button>
+              <button id="editorClearButton" class="text-button" type="button">전체 비우기</button>
+            </div>
+          </div>
+          <div id="editorFilmstripTrack" class="editor-filmstrip-track"
+               role="listbox" aria-label="프레임을 적용할 사진"></div>
+        </section>
+      </section>
+
+      <aside class="adjustment-panel">
+        <div class="adjustment-heading">
+          <div>
+            <span class="section-eyebrow">ADJUSTMENTS</span>
+            <h2>프레임 조정</h2>
+          </div>
+          <button id="resetAdjustmentsButton" class="text-button">기본값 복원</button>
+        </div>
+
+        <div class="frame-style-control" role="group" aria-label="프레임 색상 선택">
+          <button id="whiteFrameButton" class="frame-style-button active" type="button">
+            <span class="frame-style-swatch white" aria-hidden="true"></span>
+            화이트
+          </button>
+          <button id="blackFrameButton" class="frame-style-button" type="button">
+            <span class="frame-style-swatch black" aria-hidden="true"></span>
+            블랙
+          </button>
+          <button id="customFrameButton" class="frame-style-button" type="button"
+                  aria-expanded="false" aria-controls="customColorPanel">
+            <span class="frame-style-custom-swatches" aria-hidden="true">
+              <span id="customBackgroundSwatch"></span>
+              <span id="customForegroundSwatch"></span>
+            </span>
+            커스텀
+          </button>
+        </div>
+        <div id="customColorPanel" class="custom-color-panel hidden">
+          <label>
+            <span>프레임 색상</span>
+            <input id="backgroundColorControl" type="color" value="#ffffff">
+          </label>
+          <label>
+            <span>글씨 색상</span>
+            <input id="foregroundColorControl" type="color" value="#17191c">
+          </label>
+        </div>
+        <p class="image-scope-note">현재 필름스트립에서 선택한 사진에만 적용됩니다.</p>
+
+        <span class="control-section-label">설정 프리셋</span>
+        <div class="adjustment-preset-control">
+          <select id="adjustmentPresetControl" aria-label="저장한 설정 프리셋 불러오기">
+            <option value="">선택 없음</option>
+          </select>
+          <div class="adjustment-preset-actions">
+            <input id="adjustmentPresetNameControl" type="text" maxlength="40"
+                   placeholder="프리셋 이름" aria-label="저장할 프리셋 이름">
+            <button id="saveAdjustmentPresetButton" type="button">저장</button>
+            <button id="deleteAdjustmentPresetButton" type="button" disabled>삭제</button>
+          </div>
+          <small>불러오면 전체에 적용되며, 선택 없음은 이전 사진별 설정을 복원합니다.</small>
+        </div>
+
+        <span class="control-section-label">정보 배치</span>
+        <div class="layout-style-control" role="group" aria-label="정보 위치 프리셋 선택">
+          <button id="referenceLayoutButton" class="layout-style-button active" type="button">
+            <span class="layout-style-icon reference" aria-hidden="true"></span>
+            기본 배치
+          </button>
+          <button id="centerLayoutButton" class="layout-style-button" type="button">
+            <span class="layout-style-icon centered" aria-hidden="true"></span>
+            중앙 로고
+          </button>
+        </div>
+
+        <section class="adjust-group" data-group="text">
+          <button class="adjust-group-head" type="button" aria-expanded="true">
+            <span class="adjust-group-name">글씨</span>
+            <span class="adjust-group-count">3개</span>
+            <span class="adjust-group-caret" aria-hidden="true">⌄</span>
+          </button>
+          <div class="adjust-group-body">
+        <label class="range-control">
+          <span><span>전체 글씨 크기</span><span class="range-value-actions"><output id="textScaleValue">100%</output><button class="range-reset-button" data-adjustment-key="textScale" type="button" title="전체 글씨 크기 초기화" aria-label="전체 글씨 크기 초기화">↺</button></span></span>
+          <input id="textScaleControl" type="range" min="70" max="180" value="100">
+        </label>
+        <label class="range-control">
+          <span><span>보조 글씨 크기</span><span class="range-value-actions"><output id="secondaryScaleValue">100%</output><button class="range-reset-button" data-adjustment-key="secondaryScale" type="button" title="보조 글씨 크기 초기화" aria-label="보조 글씨 크기 초기화">↺</button></span></span>
+          <input id="secondaryScaleControl" type="range" min="70" max="160" value="100">
+        </label>
+        <label class="range-control centered-range">
+          <span><span>전체 글씨 위아래 위치</span><span class="range-value-actions"><output id="textOffsetYValue">50%</output><button class="range-reset-button" data-adjustment-key="textOffsetY" type="button" title="전체 글씨 위아래 위치 초기화" aria-label="전체 글씨 위아래 위치 초기화">↺</button></span></span>
+          <input id="textOffsetYControl" type="range" min="-100" max="100" value="50">
+        </label>
+          </div>
+        </section>
+        <section class="adjust-group" data-group="frame">
+          <button class="adjust-group-head" type="button" aria-expanded="true">
+            <span class="adjust-group-name">프레임</span>
+            <span class="adjust-group-count">2개</span>
+            <span class="adjust-group-caret" aria-hidden="true">⌄</span>
+          </button>
+          <div class="adjust-group-body">
+        <label class="range-control">
+          <span><span>프레임 여백</span><span class="range-value-actions"><output id="frameScaleValue">100%</output><button class="range-reset-button" data-adjustment-key="frameScale" type="button" title="프레임 여백 초기화" aria-label="프레임 여백 초기화">↺</button></span></span>
+          <input id="frameScaleControl" type="range" min="50" max="180" value="100">
+        </label>
+        <label class="range-control">
+          <span><span>정보 영역 높이</span><span class="range-value-actions"><output id="bandScaleValue">100%</output><button class="range-reset-button" data-adjustment-key="bandScale" type="button" title="정보 영역 높이 초기화" aria-label="정보 영역 높이 초기화">↺</button></span></span>
+          <input id="bandScaleControl" type="range" min="70" max="170" value="100">
+        </label>
+          </div>
+        </section>
+        <section class="adjust-group collapsed" data-group="logo">
+          <button class="adjust-group-head" type="button" aria-expanded="false">
+            <span class="adjust-group-name">로고</span>
+            <span class="adjust-group-count">3개</span>
+            <span class="adjust-group-caret" aria-hidden="true">⌄</span>
+          </button>
+          <div class="adjust-group-body">
+        <label class="range-control">
+          <span><span>로고 크기</span><span class="range-value-actions"><output id="logoScaleValue">100%</output><button class="range-reset-button" data-adjustment-key="logoScale" type="button" title="로고 크기 초기화" aria-label="로고 크기 초기화">↺</button></span></span>
+          <input id="logoScaleControl" type="range" min="50" max="170" value="100">
+        </label>
+        <label class="range-control centered-range">
+          <span><span>로고 가로 위치</span><span class="range-value-actions"><output id="logoOffsetXValue">0%</output><button class="range-reset-button" data-adjustment-key="logoOffsetX" type="button" title="로고 가로 위치 초기화" aria-label="로고 가로 위치 초기화">↺</button></span></span>
+          <input id="logoOffsetXControl" type="range" min="-100" max="100" value="0">
+        </label>
+        <label class="range-control centered-range">
+          <span><span>로고 세로 위치</span><span class="range-value-actions"><output id="logoOffsetYValue">0%</output><button class="range-reset-button" data-adjustment-key="logoOffsetY" type="button" title="로고 세로 위치 초기화" aria-label="로고 세로 위치 초기화">↺</button></span></span>
+          <input id="logoOffsetYControl" type="range" min="-100" max="100" value="0">
+        </label>
+          </div>
+        </section>
+
+        <div class="export-settings">
+          <label class="output-subfolder-toggle">
+            <input id="outputSubfolderControl" type="checkbox" checked>
+            <span><strong>EXIF Framed</strong> 하위 폴더 사용</span>
+          </label>
+          <label class="select-setting">
+            <span>출력 형식</span>
+            <select id="outputFormatControl">
+              <option value="source">원본과 동일</option>
+              <option value="jpeg">JPEG</option>
+              <option value="png">PNG</option>
+              <option value="tiff">TIFF (무손실)</option>
+            </select>
+          </label>
+          <label class="range-control">
+            <span><span>JPEG 품질</span><span class="range-value-actions"><output id="jpegQualityValue">95%</output><button class="range-reset-button" data-adjustment-key="jpegQuality" type="button" title="JPEG 품질 초기화" aria-label="JPEG 품질 초기화">↺</button></span></span>
+            <input id="jpegQualityControl" type="range" min="70" max="100" value="95">
+          </label>
+        </div>
+
+        <div class="toggle-controls">
+          <label><input id="showExifControl" type="checkbox" checked> 촬영 설정</label>
+          <label><input id="showDateControl" type="checkbox" checked> 촬영 날짜</label>
+          <label><input id="showLensControl" type="checkbox" checked> 렌즈 정보</label>
+          <label><input id="showLogoControl" type="checkbox" checked> 브랜드 표시</label>
+        </div>
+
+        <details class="metadata-editor" open>
+          <summary>촬영 정보 직접 수정</summary>
+          <div class="metadata-editor-body">
+            <p id="metadataImageLabel" class="metadata-image-label"></p>
+            <label class="metadata-field full">
+              <span>브랜드 로고</span>
+              <select id="metadataBrandControl"></select>
+            </label>
+            <div id="customLogoRow" class="custom-logo-row hidden">
+              <button id="customLogoButton" type="button">로고 이미지 선택…</button>
+              <span id="customLogoName">선택된 로고 없음</span>
+            </div>
+            <div class="metadata-grid">
+              <label class="metadata-field">
+                <span>제조사</span>
+                <input id="metadataMakeControl" type="text" placeholder="SONY">
+              </label>
+              <label class="metadata-field">
+                <span>카메라 모델</span>
+                <input id="metadataModelControl" type="text" placeholder="ILCE-7M4">
+              </label>
+              <label class="metadata-field full">
+                <span>렌즈</span>
+                <input id="metadataLensControl" type="text" placeholder="FE 24-70mm F2.8 GM II">
+              </label>
+              <label class="metadata-field">
+                <span>ISO</span>
+                <input id="metadataIsoControl" type="text" placeholder="ISO800">
+              </label>
+              <label class="metadata-field">
+                <span>초점거리</span>
+                <input id="metadataFocalLengthControl" type="text" placeholder="58mm">
+              </label>
+              <label class="metadata-field">
+                <span>조리개</span>
+                <input id="metadataApertureControl" type="text" placeholder="F4">
+              </label>
+              <label class="metadata-field">
+                <span>셔터</span>
+                <input id="metadataShutterControl" type="text" placeholder="1/400s">
+              </label>
+              <label class="metadata-field full">
+                <span>촬영 날짜</span>
+                <input id="metadataDateControl" type="text" placeholder="2025/10/30 12:17:07">
+              </label>
+            </div>
+            <button id="resetMetadataButton" class="metadata-reset-button">
+              이 사진의 자동 인식값 복원
+            </button>
+            <p class="metadata-note">
+              선택한 사진에만 적용되며 원본 파일은 변경하지 않습니다.
+            </p>
+          </div>
+        </details>
+
+        <p class="adjustment-note">
+          미리보기는 축소 이미지로 생성되며 최종 출력에는 같은 비율을 원본 해상도로 적용합니다.
+        </p>
+      </aside>
+    </main>
+  </section>
+
+  <footer class="action-bar">
+    <div class="action-bar-copy">
+      <strong id="actionTitle">이미지를 선택하세요</strong>
+      <span id="statusText">폴더를 추가하면 자동으로 사진을 찾습니다.</span>
+    </div>
+    <div class="action-buttons">
+      <button id="openOutputFolderButton" class="secondary-action hidden">출력 폴더 열기</button>
+      <div class="output-folder-setting footer-output-folder-setting">
+        <div class="output-folder-copy">
+          <span>저장 위치</span>
+          <strong id="outputFolderLabel">프로젝트 기본 폴더</strong>
+          <small id="outputFolderPath">첫 출력 시 자동으로 생성됩니다.</small>
+        </div>
+        <button id="projectFolderButton" class="output-folder-change" type="button">변경…</button>
+      </div>
+      <button id="primaryActionButton" class="primary-action" disabled>프레임 편집</button>
+    </div>
+  </footer>
+
+  <div id="appModalOverlay" class="modal-overlay hidden" aria-hidden="true">
+    <section class="app-modal" role="dialog" aria-modal="true"
+             aria-labelledby="appModalTitle" aria-describedby="appModalMessage">
+      <div class="app-modal-icon" aria-hidden="true">!</div>
+      <h2 id="appModalTitle">확인이 필요합니다</h2>
+      <p id="appModalMessage"></p>
+      <img id="appModalImage" class="app-modal-image hidden" alt="">
+      <div id="appModalCandidates" class="app-modal-candidates hidden"
+           aria-label="원본 사진 후보"></div>
+      <button id="appModalConfirmButton" class="primary-action app-modal-confirm" type="button">
+        확인
+      </button>
+      <button id="appModalSecondaryButton" class="secondary-action app-modal-secondary hidden" type="button"></button>
+      <button id="appModalTertiaryButton" class="text-button app-modal-tertiary hidden" type="button"></button>
+    </section>
+  </div>
+
+  <aside id="updateToast" class="update-toast hidden" role="status" aria-live="polite">
+    <div class="update-toast-head">
+      <strong id="updateToastTitle">새 버전</strong>
+      <button id="updateToastClose" class="update-toast-close" type="button" aria-label="닫기">×</button>
+    </div>
+    <p id="updateToastMeta" class="update-toast-meta"></p>
+    <ul id="updateToastNotes" class="update-toast-notes"></ul>
+    <div class="update-toast-actions">
+      <button id="updateToastSkip" class="text-button" type="button">이 버전 건너뛰기</button>
+      <button id="updateToastDownload" class="primary-action update-toast-download" type="button">다운로드</button>
+    </div>
+  </aside>
+
+  <template id="sourceSectionTemplate">
+    <section class="source-section">
+      <h3></h3>
+      <div class="source-list"></div>
+    </section>
+  </template>
+
+  <template id="sourceItemTemplate">
+    <div class="source-item">
+      <button class="source-select">
+        <span class="source-icon" aria-hidden="true">▱</span>
+        <span class="source-copy">
+          <strong></strong>
+          <small></small>
+        </span>
+        <span class="watch-dot" title="자동 감시"></span>
+      </button>
+      <button class="source-remove" title="목록에서 제거">×</button>
+    </div>
+  </template>
+
+  <template id="imageCardTemplate">
+    <article class="image-card">
+      <button class="image-select">
+        <div class="image-thumb-wrap">
+          <img class="image-thumb" alt="">
+          <span class="selection-check">✓</span>
+          <span class="exif-badge"></span>
+        </div>
+        <div class="image-copy">
+          <strong class="image-name"></strong>
+          <span class="image-meta"></span>
+          <span class="image-folder"></span>
+        </div>
+      </button>
+      <button class="reveal-button" title="Finder에서 보기">⌕</button>
+    </article>
+  </template>
+
+  <template id="presetCardTemplate">
+    <article class="preset-card">
+      <button class="card-select" type="button">
+        <div class="preview-stage">
+          <div class="frame-preview">
+            <div class="caption caption-top">
+              <div>
+                <b>ISO800 58mm F4 1/400s</b>
+                <small>2025/10/30 12:17:07</small>
+              </div>
+              <div class="camera-copy">
+                <b>NIKON Z5II</b>
+                <small>NIKKOR Z 24-120mm F4 S</small>
+              </div>
+            </div>
+            <img src="assets/demo-landscape.png" alt="산과 호수가 있는 프레임 예시 사진">
+            <div class="caption caption-bottom">
+              <div>
+                <b>ISO800 58mm F4 1/400s</b>
+                <small>2025/10/30 12:17:07</small>
+              </div>
+              <span class="logo-placeholder" title="브랜드 로고 자리">◉</span>
+              <div class="camera-copy">
+                <b>NIKON Z5II</b>
+                <small>NIKKOR Z 24-120mm F4 S</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-copy">
+          <div class="card-title-row">
+            <strong class="preset-name"></strong>
+            <span class="type-badge">프레임</span>
+          </div>
+          <div class="tag-list"></div>
+        </div>
+      </button>
+    </article>
+  </template>
+</body>
+</html>

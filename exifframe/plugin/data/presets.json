@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "presets": [
+    {
+      "id": "classic-white",
+      "index": 1,
+      "name": "클래식 화이트",
+      "category": "light",
+      "tags": ["화이트", "기본", "EXIF"],
+      "previewClass": "classic",
+      "layoutMode": 1,
+      "frameWidth": 0.024,
+      "showExif": true,
+      "showLogo": true,
+      "colors": {
+        "background": "#ffffff",
+        "foreground": "#16181b",
+        "secondary": "#878d95"
+      },
+      "layout": {
+        "landscape": { "bandRatio": 0.105, "outerPadding": 0.032, "logoScale": 0.44, "textScale": 1.0 },
+        "square": { "bandRatio": 0.115, "outerPadding": 0.036, "logoScale": 0.42, "textScale": 0.95 },
+        "portrait": { "bandRatio": 0.085, "outerPadding": 0.044, "logoScale": 0.38, "textScale": 0.88 },
+        "unknown": { "bandRatio": 0.105, "outerPadding": 0.032, "logoScale": 0.44, "textScale": 1.0 }
+      }
+    },
+    {
+      "id": "minimal-black",
+      "index": 2,
+      "name": "미니멀 블랙",
+      "category": "dark",
+      "tags": ["블랙", "미니멀", "EXIF"],
+      "previewClass": "black",
+      "layoutMode": 1,
+      "frameWidth": 0.024,
+      "showExif": true,
+      "showLogo": true,
+      "colors": {
+        "background": "#070707",
+        "foreground": "#f5f5f5",
+        "secondary": "#9b9b9b"
+      },
+      "layout": {
+        "landscape": { "bandRatio": 0.105, "outerPadding": 0.032, "logoScale": 0.44, "textScale": 1.0 },
+        "square": { "bandRatio": 0.115, "outerPadding": 0.036, "logoScale": 0.42, "textScale": 0.95 },
+        "portrait": { "bandRatio": 0.085, "outerPadding": 0.044, "logoScale": 0.38, "textScale": 0.88 },
+        "unknown": { "bandRatio": 0.105, "outerPadding": 0.032, "logoScale": 0.44, "textScale": 1.0 }
+      }
+    }
+  ]
+}
