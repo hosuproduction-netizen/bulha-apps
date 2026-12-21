@@ -18,6 +18,8 @@ Copy-Item -Force "$here\files\settings.lua" "$scripts\Utility\렌더 알리미 �
 foreach ($name in @("core.lua", "watcher.lua", "kakao.lua", "connect.lua")) {
   Copy-Item -Force "$here\files\$name" "$support\$name"
 }
+New-Item -ItemType Directory -Force -Path "$support\icons" | Out-Null
+Copy-Item -Force "$here\files\icons\*.png" "$support\icons\"
 
 Write-Host ""
 Write-Host "설치했습니다." -ForegroundColor Green

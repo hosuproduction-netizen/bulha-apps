@@ -7,6 +7,7 @@ mkdir -p "$out/files"
 cp "scripts/Deliver/렌더 알리미.lua" "$out/files/deliver.lua"
 cp "scripts/Utility/렌더 알리미 설정.lua" "$out/files/settings.lua"
 cp support/core.lua support/watcher.lua support/kakao.lua support/connect.lua "$out/files/"
+cp -r support/icons "$out/files/icons"
 cp install/install-windows.bat install/install-windows.ps1 install/README-windows.txt "$out/"
 rm -f install/RenderNotifier-Windows.zip
 (cd "$out/.." && zip -qr - RenderNotifier-Windows) > install/RenderNotifier-Windows.zip

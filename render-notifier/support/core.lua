@@ -63,6 +63,8 @@ M.defaults = {
   sound = true,           -- 완료·실패 때 소리
   discord = "",           -- 디스코드 웹훅 주소
   slack = "",             -- 슬랙 웹훅 주소
+  slackChannel = "",      -- 연결한 슬랙 채널 이름 (보여 주기용)
+  discordChannel = "",    -- 디스코드 연결 메모 (보여 주기용)
   progressMinutes = 10,   -- 이보다 긴 렌더만 50%·90% 알림 (0이면 안 보냄)
   kakao = false,          -- 카톡(나에게 보내기)
 }

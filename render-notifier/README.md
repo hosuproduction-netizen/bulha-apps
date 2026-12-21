@@ -12,6 +12,7 @@
 | `support/core.lua` | `RenderNotifier` 폴더 | 설정, 메시지, 알림 보내기 |
 | `support/watcher.lua` | `RenderNotifier` 폴더 | 렌더 동안 진행률을 지켜보는 스크립트 |
 | `support/kakao.lua` | `RenderNotifier` 폴더 | 카톡 연결과 나에게 보내기 |
+| `support/icons/*.png` | `RenderNotifier/icons` | 설정 창 아이콘 (슬랙·디스코드·카카오톡 로고는 각 회사 브랜드 자료) |
 | `support/connect.lua` | `RenderNotifier` 폴더 | 연결하기 공통(로그인 받기), 슬랙·디스코드 연결 |
 | `connect/index.html` | GitHub Pages | 슬랙 로그인 뒤 이 컴퓨터로 넘겨 주는 중계 페이지 |
 
