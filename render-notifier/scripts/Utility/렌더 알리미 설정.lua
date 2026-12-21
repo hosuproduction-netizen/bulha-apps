@@ -56,6 +56,8 @@ local win = disp:AddWindow({
   ID = "RenderNotifier",
   WindowTitle = "렌더 알리미 설정",
   Geometry = { 240, 120, 640, 500 },
+  -- 예전에 열었던 크기가 남아 있어도 내용이 잘리지 않을 만큼은 보장한다.
+  MinimumSize = { 620, 480 },
 }, ui:VGroup{
   Spacing = 8,
   ui:HGroup{ Weight = 0, Spacing = 10,
@@ -253,6 +255,7 @@ function win.On.RenderNotifier.Close(ev) disp:ExitLoop() end
 
 showServices()
 showManual(false)
+win:Resize({ 640, 500 })
 win:Show()
 disp:RunLoop()
 win:Hide()
