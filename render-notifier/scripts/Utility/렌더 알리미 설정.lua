@@ -55,9 +55,9 @@ end
 local win = disp:AddWindow({
   ID = "RenderNotifierSettings",
   WindowTitle = "렌더 알리미 설정",
-  Geometry = { 240, 120, 520, 500 },
+  Geometry = { 240, 120, 720, 600 },
   -- 창이 좁게 열려도(윈도우에서 크기 지정이 무시되는 경우) 잘리지 않도록 내용을 좁게 짠다.
-  MinimumSize = { 480, 460 },
+  MinimumSize = { 620, 520 },
 }, ui:VGroup{
   Spacing = 8,
   ui:HGroup{ Weight = 0, Spacing = 10,
@@ -99,8 +99,8 @@ local win = disp:AddWindow({
 
   heading("진행률 알림"),
   ui:HGroup{ Weight = 0, Spacing = 8,
-    ui:SpinBox{ ID = "progress", Minimum = 0, Maximum = 600, Value = cfg.progressMinutes, Suffix = " 분", Weight = 0, MinimumSize = { 90, 0 }, MaximumSize = { 90, 100 } },
-    ui:Label{ Text = "넘는 렌더만 50%·90%에서 알림 (0: 끄기)", Weight = 1, WordWrap = true, MinimumSize = { 120, 0 } },
+    ui:SpinBox{ ID = "progress", Minimum = 0, Maximum = 600, Value = cfg.progressMinutes, Suffix = " 분", Weight = 0 },
+    ui:Label{ Text = "넘는 렌더만 50%·90%에서 알림 (0: 끄기)", Weight = 1 },
   },
 
   heading("사용 방법"),
@@ -252,7 +252,7 @@ function win.On.RenderNotifierSettings.Close(ev) disp:ExitLoop() end
 
 showServices()
 showManual(false)
-win:Resize({ 520, 500 })
+win:Resize({ 720, 600 })
 win:Show()
 disp:RunLoop()
 win:Hide()
