@@ -34,6 +34,7 @@ https://raw.githubusercontent.com/hosuproduction-netizen/bulha-apps/main/update.
 |---|---|---|
 | Stillboard | `downloads.macos` | `downloads.windows` |
 | EXIF 프레임 0.9.0 | `downloads.darwin` | `downloads.win32` |
+| Auto 한/영 | `downloads.macos` | 없음 (Mac 전용) |
 
 다음 버전부터는 모든 앱이 `macos` / `windows`를 읽도록 맞출 예정입니다.
 노드마켓 다운로드 버튼은 두 이름을 모두 읽습니다.
@@ -51,6 +52,7 @@ https://raw.githubusercontent.com/hosuproduction-netizen/bulha-apps/main/update.
 exifframe-v0.8.54
 geulkkol-v3.11.0
 render-notifier-v1.0.0
+auto-hanyeong-v1.1.1
 ```
 
 서명·공증한 `.pkg`를 그 릴리스에 첨부하고, `update.json`의
@@ -80,3 +82,10 @@ render-notifier-v1.0.0
 - `exifframe-v1.2.3` 태그로 릴리스를 만들면 GitHub Actions가 윈도우 `setup.exe`를 빌드해 그 릴리스에 붙입니다. 맥 `.pkg`는 직접 첨부합니다.
 - 태그 버전과 `package.json`·`manifest.xml`의 버전이 다르면 빌드가 멈춥니다.
 - 블랙매직 `WorkflowIntegration.node`는 저장소에 올리지 않습니다. 윈도우 설치 프로그램이 설치할 때 사용자 리졸브의 예제 폴더에서 복사합니다.
+
+## Auto 한/영
+
+번들 ID `com.hipixelplus.DaVinciKeyHelper`, Mac 전용 `.dmg`입니다. 소스는 이 저장소에 없습니다.
+
+- 앱에는 아직 업데이트 확인 기능이 없습니다. `update.json` 항목은 마켓 다운로드 버튼용입니다.
+- 새 버전은 `auto-hanyeong-v1.2.3` 태그로 릴리스를 만들고 공증된 `AutoHanYeong-1.2.3.dmg`를 첨부한 뒤, 이 항목의 주소와 버전을 함께 고칩니다.
