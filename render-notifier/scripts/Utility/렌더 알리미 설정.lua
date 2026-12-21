@@ -84,7 +84,7 @@ local win = disp:AddWindow({
 
   heading("진행률 알림"),
   ui:HGroup{ Weight = 0, Spacing = 8,
-    ui:SpinBox{ ID = "progress", Minimum = 0, Maximum = 600, Value = cfg.progressMinutes, Suffix = " 분", Weight = 0 },
+    ui:SpinBox{ ID = "progress", Minimum = 0, Maximum = 600, Value = cfg.progressMinutes, Suffix = " 분", Weight = 0, MinimumSize = { 90, 0 } },
     ui:Label{ Text = "보다 긴 렌더만 50%·90%에서 알립니다 (0: 끄기)", Weight = 1 },
   },
 
