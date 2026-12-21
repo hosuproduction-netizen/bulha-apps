@@ -9,6 +9,11 @@ on:
     branches: [main]
     paths: ["exifframe/**", ".github/workflows/exifframe-windows.yml"]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "이미 발행한 릴리스에 붙이려면 태그 (예: exifframe-v0.9.0). 비워 두면 시험 빌드만"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -32,12 +37,15 @@ jobs:
           $manifestVersion = $manifest.BlackmagicDesign.Plugin.Version
           if ($pluginVersion -ne $manifestVersion) { throw "package.json($pluginVersion)과 manifest.xml($manifestVersion) 버전이 다릅니다." }
           $version = $pluginVersion
-          if ("${{ github.event_name }}" -eq "release") {
-            $version = "${{ github.event.release.tag_name }}".Substring("exifframe-v".Length)
+          $tag = "${{ github.event.release.tag_name }}${{ github.event.inputs.tag }}"
+          if ($tag) {
+            if (-not $tag.StartsWith("exifframe-v")) { throw "exifframe-v 로 시작하는 태그가 아닙니다: $tag" }
+            $version = $tag.Substring("exifframe-v".Length)
             if ($version -ne $pluginVersion) { throw "태그 버전($version)과 플러그인 버전($pluginVersion)이 다릅니다." }
           }
           if (Test-Path exifframe/plugin/WorkflowIntegration.node) { throw "블랙매직 .node 파일이 저장소에 들어 있습니다." }
           "version=$version" >> $env:GITHUB_OUTPUT
+          "tag=$tag" >> $env:GITHUB_OUTPUT
           Write-Host "버전: $version"
 
       - name: Inno Setup 준비
@@ -61,9 +69,9 @@ jobs:
           path: exifframe/output/*.exe
 
       - name: 릴리스에 붙이기
-        if: github.event_name == 'release'
+        if: steps.version.outputs.tag != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $exe = (Get-ChildItem exifframe/output/*.exe).FullName
-          gh release upload "${{ github.event.release.tag_name }}" $exe --clobber
+          gh release upload "${{ steps.version.outputs.tag }}" $exe --clobber -R "${{ github.repository }}"
