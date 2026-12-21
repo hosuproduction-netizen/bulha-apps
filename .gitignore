@@ -5,3 +5,4 @@ clipimage/Korean.isl
 exifframe/**/*.node
 exifframe/output/
 exifframe/Korean.isl
+render-notifier/install/*.zip

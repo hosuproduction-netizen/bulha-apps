@@ -16,6 +16,10 @@
 `RenderNotifier` 폴더: 맥 `~/Library/Application Support/RenderNotifier`, 윈도우 `%APPDATA%\RenderNotifier`.
 설정(`config.lua`), 카톡 연결 정보(`kakao-token.lua`, 맥은 본인만 읽기 가능), 보낸 기록(`sent.txt`), 기록(`log.txt`)도 여기에 생깁니다.
 
+## 윈도우 설치
+
+`install/make-windows-zip.sh` 로 `RenderNotifier-Windows.zip` 을 만듭니다. 압축을 풀고 `install-windows.bat` 을 실행하면 위 위치에 복사합니다.
+
 ## 사용 방법
 
 1. Deliver › 렌더 설정 › 고급 설정 맨 아래 **Trigger script at** 을 켭니다.
