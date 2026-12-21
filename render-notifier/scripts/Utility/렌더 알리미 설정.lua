@@ -45,19 +45,19 @@ end
 local function serviceRow(id, name)
   return ui:HGroup{ Weight = 0, Spacing = 10,
     ui:Label{ Text = icon(id, 22), Weight = 0, MinimumSize = { 26, 26 }, MaximumSize = { 26, 26 } },
-    ui:Label{ Text = "<b>" .. name .. "</b>", Weight = 0, MinimumSize = { 70, 0 }, StyleSheet = "color: " .. WHITE .. ";" },
-    ui:Label{ ID = id .. "State", Text = "", Weight = 1 },
-    ui:Button{ ID = id .. "Connect", Text = "연결하기", Weight = 0, MinimumSize = { 90, 0 } },
-    ui:Button{ ID = id .. "Disconnect", Text = "끊기", Weight = 0, MinimumSize = { 60, 0 } },
+    ui:Label{ Text = "<b>" .. name .. "</b>", Weight = 0, MinimumSize = { 62, 0 }, StyleSheet = "color: " .. WHITE .. ";" },
+    ui:Label{ ID = id .. "State", Text = "", Weight = 1, MinimumSize = { 60, 0 } },
+    ui:Button{ ID = id .. "Connect", Text = "연결", Weight = 0, MinimumSize = { 74, 0 }, MaximumSize = { 90, 100 } },
+    ui:Button{ ID = id .. "Disconnect", Text = "끊기", Weight = 0, MinimumSize = { 48, 0 }, MaximumSize = { 56, 100 } },
   }
 end
 
 local win = disp:AddWindow({
-  ID = "RenderNotifier",
+  ID = "RenderNotifierSettings",
   WindowTitle = "렌더 알리미 설정",
-  Geometry = { 240, 120, 640, 500 },
-  -- 예전에 열었던 크기가 남아 있어도 내용이 잘리지 않을 만큼은 보장한다.
-  MinimumSize = { 620, 480 },
+  Geometry = { 240, 120, 520, 500 },
+  -- 창이 좁게 열려도(윈도우에서 크기 지정이 무시되는 경우) 잘리지 않도록 내용을 좁게 짠다.
+  MinimumSize = { 480, 460 },
 }, ui:VGroup{
   Spacing = 8,
   ui:HGroup{ Weight = 0, Spacing = 10,
@@ -80,7 +80,7 @@ local win = disp:AddWindow({
   serviceRow("discord", "디스코드"),
   serviceRow("kakao", "카카오톡"),
   ui:HGroup{ Weight = 0,
-    ui:Label{ Text = "브라우저에서 로그인하고 받을 곳을 고릅니다.", Weight = 1, StyleSheet = "color: " .. GREY .. "; font-size: 11px;" },
+    ui:Label{ Text = "브라우저에서 로그인하고 받을 곳을 고릅니다.", Weight = 1, WordWrap = true, MinimumSize = { 120, 0 }, StyleSheet = "color: " .. GREY .. "; font-size: 11px;" },
     ui:Button{ ID = "manualToggle", Text = "주소 직접 넣기", Flat = true, Weight = 0, StyleSheet = "color: #7aa7ff;" },
   },
   -- 웹훅 주소 직접 넣기 (평소에는 숨김)
@@ -99,20 +99,20 @@ local win = disp:AddWindow({
 
   heading("진행률 알림"),
   ui:HGroup{ Weight = 0, Spacing = 8,
-    ui:SpinBox{ ID = "progress", Minimum = 0, Maximum = 600, Value = cfg.progressMinutes, Suffix = " 분", Weight = 0, MinimumSize = { 100, 0 }, MaximumSize = { 100, 100 } },
-    ui:Label{ Text = "보다 긴 렌더만 50%·90%에서 알립니다 (0: 끄기)", Weight = 1 },
+    ui:SpinBox{ ID = "progress", Minimum = 0, Maximum = 600, Value = cfg.progressMinutes, Suffix = " 분", Weight = 0, MinimumSize = { 90, 0 }, MaximumSize = { 90, 100 } },
+    ui:Label{ Text = "넘는 렌더만 50%·90%에서 알림 (0: 끄기)", Weight = 1, WordWrap = true, MinimumSize = { 120, 0 } },
   },
 
   heading("사용 방법"),
-  ui:Label{ Weight = 0, StyleSheet = "color: " .. GREY .. ";", OpenExternalLinks = true, Text =
-    "Deliver › 렌더 설정 › 고급 설정 › <b>Trigger script at</b> 켜기 → Script: <b>렌더 알리미</b><br>"
-    .. "Start: 진행률 + 완료 · End: 완료만 &nbsp; <a href=\"" .. HELP .. "\" style=\"color:#7aa7ff\">자세히</a>" },
+  ui:Label{ Weight = 0, WordWrap = true, StyleSheet = "color: " .. GREY .. ";", OpenExternalLinks = true, Text =
+    "Deliver › 렌더 설정 › 고급 설정 › <b>Trigger script at</b> 켜기<br>→ Script: <b>렌더 알리미</b> · "
+    .. "Start: 진행률+완료 · End: 완료만 &nbsp; <a href=\"" .. HELP .. "\" style=\"color:#7aa7ff\">자세히</a>" },
 
   ui:VGap(0, 1),
   ui:HGroup{ Weight = 0, Spacing = 10,
     ui:Button{ ID = "test", Text = "시험 알림 보내기", Weight = 0 },
-    ui:Label{ ID = "message", Text = "", Weight = 1, WordWrap = true },
-    ui:Button{ ID = "close", Text = "닫기", Weight = 0, MinimumSize = { 80, 0 } },
+    ui:Label{ ID = "message", Text = "", Weight = 1, WordWrap = true, MinimumSize = { 80, 0 } },
+    ui:Button{ ID = "close", Text = "닫기", Weight = 0, MinimumSize = { 64, 0 } },
   },
 })
 
@@ -135,16 +135,13 @@ local function showServices()
     items[id .. "State"].Text = on
       and string.format('<span style="color:%s">● 연결됨%s</span>', GREEN, (detail and detail ~= "") and (" · " .. detail) or "")
       or string.format('<span style="color:%s">연결 안 됨</span>', GREY)
-    items[id .. "Connect"].Text = on and "다시 연결" or "연결하기"
+    items[id .. "Connect"].Text = on and "다시 연결" or "연결"
     items[id .. "Disconnect"].Enabled = on and true or false
   end
   state("slack", cfg.slack ~= "", cfg.slackChannel ~= "" and cfg.slackChannel or nil)
   state("discord", cfg.discord ~= "", cfg.discordChannel ~= "" and cfg.discordChannel or nil)
   local kakaoOn = cfg.kakao and kakao and kakao.connected()
-  state("kakao", kakaoOn, "내 카톡으로만")
-  if not kakaoOn then
-    items.kakaoState.Text = string.format('<span style="color:%s">연결 안 됨 · 내 카톡으로만</span>', GREY)
-  end
+  state("kakao", kakaoOn, "내 카톡")
   items.discordUrl.Text = cfg.discord
   items.slackUrl.Text = cfg.slack
 end
@@ -251,11 +248,11 @@ function win.On.test.Clicked(ev)
 end
 
 function win.On.close.Clicked(ev) disp:ExitLoop() end
-function win.On.RenderNotifier.Close(ev) disp:ExitLoop() end
+function win.On.RenderNotifierSettings.Close(ev) disp:ExitLoop() end
 
 showServices()
 showManual(false)
-win:Resize({ 640, 500 })
+win:Resize({ 520, 500 })
 win:Show()
 disp:RunLoop()
 win:Hide()
