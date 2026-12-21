@@ -80,7 +80,7 @@ local win = disp:AddWindow({
   serviceRow("discord", "디스코드"),
   serviceRow("kakao", "카카오톡"),
   ui:HGroup{ Weight = 0,
-    ui:Label{ Text = "브라우저에서 로그인하고 받을 곳을 고릅니다.", Weight = 1, WordWrap = true, MinimumSize = { 120, 0 }, StyleSheet = "color: " .. GREY .. "; font-size: 11px;" },
+    ui:Label{ Text = "브라우저에서 로그인하고 받을 곳을 고릅니다.", Weight = 1, StyleSheet = "color: " .. GREY .. "; font-size: 11px;" },
     ui:Button{ ID = "manualToggle", Text = "주소 직접 넣기", Flat = true, Weight = 0, StyleSheet = "color: #7aa7ff;" },
   },
   -- 웹훅 주소 직접 넣기 (평소에는 숨김)
@@ -104,8 +104,8 @@ local win = disp:AddWindow({
   },
 
   heading("사용 방법"),
-  ui:Label{ Weight = 0, WordWrap = true, StyleSheet = "color: " .. GREY .. ";", OpenExternalLinks = true, Text =
-    "Deliver › 렌더 설정 › 고급 설정 › <b>Trigger script at</b> 켜기<br>→ Script: <b>렌더 알리미</b> · "
+  ui:Label{ Weight = 0, StyleSheet = "color: " .. GREY .. ";", OpenExternalLinks = true, Text =
+    "Deliver › 렌더 설정 › 고급 설정 › <b>Trigger script at</b> 켜기<br>→ Script: <b>렌더 알리미</b><br>"
     .. "Start: 진행률+완료 · End: 완료만 &nbsp; <a href=\"" .. HELP .. "\" style=\"color:#7aa7ff\">자세히</a>" },
 
   ui:VGap(0, 1),
@@ -252,7 +252,9 @@ function win.On.RenderNotifierSettings.Close(ev) disp:ExitLoop() end
 
 showServices()
 showManual(false)
+-- 윈도우 다빈치는 처음 보여 줄 때 창 크기를 내용에 맞춰 줄여 버리므로, 보여 준 뒤에도 크기를 다시 맞춘다.
 win:Resize({ 720, 600 })
 win:Show()
+win:Resize({ 720, 600 })
 disp:RunLoop()
 win:Hide()
