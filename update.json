@@ -14,6 +14,21 @@
         "확대·축소와 슬라이더 반응이 부드러워졌습니다",
         "긴 렌즈 이름이 겹치던 문제를 고쳤습니다"
       ]
+    },
+    "com.hoyeonkim.stillboard": {
+      "name": "Stillboard",
+      "latestVersion": "0.4.0",
+      "minimumVersion": "",
+      "releasedAt": "2026-12-21",
+      "downloadUrl": "https://github.com/hosuproduction-netizen/bulha-apps/releases/download/stillboard-v0.4.0/Stillboard_0.4.0_universal.dmg",
+      "downloads": {
+        "macos": "https://github.com/hosuproduction-netizen/bulha-apps/releases/download/stillboard-v0.4.0/Stillboard_0.4.0_universal.dmg",
+        "windows": "https://github.com/hosuproduction-netizen/bulha-apps/releases/download/stillboard-v0.4.0/Stillboard_0.4.0_x64-setup.exe"
+      },
+      "releaseNotesUrl": "https://github.com/hosuproduction-netizen/bulha-apps/releases/tag/stillboard-v0.4.0",
+      "notes": [
+        "맥(.dmg)과 윈도우(setup.exe) 설치 파일"
+      ]
     }
   }
 }

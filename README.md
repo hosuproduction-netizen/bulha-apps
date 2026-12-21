@@ -23,6 +23,20 @@ https://raw.githubusercontent.com/hosuproduction-netizen/bulha-apps/main/update.
 | `downloadUrl` | 내려받을 파일 주소 |
 | `releaseNotesUrl` | 변경 내용을 적어둔 쪽 주소 |
 | `notes` | 알림에 보여줄 짧은 줄들. 서너 줄이 적당합니다 |
+| `downloads` | 운영체제별 파일 주소. 앱이 이 칸을 먼저 읽고, 없으면 `downloadUrl`을 씁니다 (아래 참고) |
+
+### 운영체제별 주소 (`downloads`)
+
+맥·윈도우 파일이 따로 있으면 `downloads`에 나눠 적습니다. `downloadUrl`에는 맥 파일을 그대로 둡니다
+(맥 전용으로 나간 예전 버전은 `downloadUrl`만 읽습니다).
+
+| 앱 | 맥 칸 | 윈도우 칸 |
+|---|---|---|
+| Stillboard | `downloads.macos` | `downloads.windows` |
+| EXIF 프레임 0.9.0 | `downloads.darwin` | `downloads.win32` |
+
+다음 버전부터는 모든 앱이 `macos` / `windows`를 읽도록 맞출 예정입니다.
+노드마켓 다운로드 버튼은 두 이름을 모두 읽습니다.
 
 ### 새 앱을 추가하려면
 
