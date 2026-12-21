@@ -47,17 +47,15 @@ local function serviceRow(id, name)
     ui:Label{ Text = icon(id, 22), Weight = 0, MinimumSize = { 26, 26 }, MaximumSize = { 26, 26 } },
     ui:Label{ Text = "<b>" .. name .. "</b>", Weight = 0, MinimumSize = { 62, 0 }, StyleSheet = "color: " .. WHITE .. ";" },
     ui:Label{ ID = id .. "State", Text = "", Weight = 1, MinimumSize = { 60, 0 } },
-    ui:Button{ ID = id .. "Connect", Text = "연결", Weight = 0, MinimumSize = { 74, 0 }, MaximumSize = { 90, 100 } },
-    ui:Button{ ID = id .. "Disconnect", Text = "끊기", Weight = 0, MinimumSize = { 48, 0 }, MaximumSize = { 56, 100 } },
+    ui:Button{ ID = id .. "Connect", Text = "연결하기", Weight = 0, MinimumSize = { 90, 0 } },
+    ui:Button{ ID = id .. "Disconnect", Text = "끊기", Weight = 0, MinimumSize = { 56, 0 } },
   }
 end
 
 local win = disp:AddWindow({
   ID = "RenderNotifierSettings",
   WindowTitle = "렌더 알리미 설정",
-  Geometry = { 240, 120, 720, 600 },
-  -- 창이 좁게 열려도(윈도우에서 크기 지정이 무시되는 경우) 잘리지 않도록 내용을 좁게 짠다.
-  MinimumSize = { 620, 520 },
+  Geometry = { 240, 120, 600, 540 },
 }, ui:VGroup{
   Spacing = 8,
   ui:HGroup{ Weight = 0, Spacing = 10,
@@ -83,30 +81,17 @@ local win = disp:AddWindow({
     ui:Label{ Text = "브라우저에서 로그인하고 받을 곳을 고릅니다.", Weight = 1, StyleSheet = "color: " .. GREY .. "; font-size: 11px;" },
     ui:Button{ ID = "manualToggle", Text = "주소 직접 넣기", Flat = true, Weight = 0, StyleSheet = "color: #7aa7ff;" },
   },
-  -- 웹훅 주소 직접 넣기 (평소에는 숨김)
-  ui:HGroup{ Weight = 0,
-    ui:Label{ ID = "discordLabel", Text = "디스코드 웹훅", Weight = 0, MinimumSize = { 90, 0 } },
-    ui:LineEdit{ ID = "discordUrl", Text = cfg.discord, PlaceholderText = "https://discord.com/api/webhooks/…", EchoMode = "Password" },
-  },
-  ui:HGroup{ Weight = 0,
-    ui:Label{ ID = "slackLabel", Text = "슬랙 웹훅", Weight = 0, MinimumSize = { 90, 0 } },
-    ui:LineEdit{ ID = "slackUrl", Text = cfg.slack, PlaceholderText = "https://hooks.slack.com/services/…", EchoMode = "Password" },
-  },
-  ui:HGroup{ Weight = 0,
-    ui:HGap(0, 1),
-    ui:Button{ ID = "manualApply", Text = "주소 적용", Weight = 0 },
-  },
 
   heading("진행률 알림"),
   ui:HGroup{ Weight = 0, Spacing = 8,
     ui:SpinBox{ ID = "progress", Minimum = 0, Maximum = 600, Value = cfg.progressMinutes, Suffix = " 분", Weight = 0 },
-    ui:Label{ Text = "넘는 렌더만 50%·90%에서 알림 (0: 끄기)", Weight = 1 },
+    ui:Label{ Text = "보다 긴 렌더만 50%·90%에서 알립니다 (0: 끄기)", Weight = 1 },
   },
 
   heading("사용 방법"),
   ui:Label{ Weight = 0, StyleSheet = "color: " .. GREY .. ";", OpenExternalLinks = true, Text =
-    "Deliver › 렌더 설정 › 고급 설정 › <b>Trigger script at</b> 켜기<br>→ Script: <b>렌더 알리미</b><br>"
-    .. "Start: 진행률+완료 · End: 완료만 &nbsp; <a href=\"" .. HELP .. "\" style=\"color:#7aa7ff\">자세히</a>" },
+    "Deliver › 렌더 설정 › 고급 설정 › <b>Trigger script at</b> 켜기 → Script: <b>렌더 알리미</b><br>"
+    .. "Start: 진행률 + 완료 · End: 완료만 &nbsp; <a href=\"" .. HELP .. "\" style=\"color:#7aa7ff\">자세히</a>" },
 
   ui:VGap(0, 1),
   ui:HGroup{ Weight = 0, Spacing = 10,
@@ -116,8 +101,31 @@ local win = disp:AddWindow({
   },
 })
 
+-- 웹훅 주소 직접 넣기: 따로 작은 창. (숨긴 칸을 본 창에 두면 다빈치가 창 너비를 고정해 버린다.)
+local manual = disp:AddWindow({
+  ID = "RenderNotifierAddress",
+  WindowTitle = "웹훅 주소 직접 넣기",
+  Geometry = { 300, 220, 560, 170 },
+}, ui:VGroup{
+  Spacing = 8,
+  ui:HGroup{ Weight = 0,
+    ui:Label{ Text = "디스코드 웹훅", Weight = 0, MinimumSize = { 90, 0 } },
+    ui:LineEdit{ ID = "discordUrl", Text = cfg.discord, PlaceholderText = "https://discord.com/api/webhooks/…", EchoMode = "Password" },
+  },
+  ui:HGroup{ Weight = 0,
+    ui:Label{ Text = "슬랙 웹훅", Weight = 0, MinimumSize = { 90, 0 } },
+    ui:LineEdit{ ID = "slackUrl", Text = cfg.slack, PlaceholderText = "https://hooks.slack.com/services/…", EchoMode = "Password" },
+  },
+  ui:Label{ Text = "주소는 가려서 보여 줍니다. 비우고 적용하면 그 연결을 끊습니다.", Weight = 0, StyleSheet = "color: " .. GREY .. "; font-size: 11px;" },
+  ui:HGroup{ Weight = 0,
+    ui:HGap(0, 1),
+    ui:Button{ ID = "manualCancel", Text = "취소", Weight = 0 },
+    ui:Button{ ID = "manualApply", Text = "적용", Weight = 0 },
+  },
+})
+
 local items = win:GetItems()
-local manualIds = { "discordLabel", "discordUrl", "slackLabel", "slackUrl", "manualApply" }
+local mitems = manual:GetItems()
 
 local function say(text, color)
   items.message.Text = string.format('<span style="color:%s">%s</span>', color or GREY, text)
@@ -135,22 +143,13 @@ local function showServices()
     items[id .. "State"].Text = on
       and string.format('<span style="color:%s">● 연결됨%s</span>', GREEN, (detail and detail ~= "") and (" · " .. detail) or "")
       or string.format('<span style="color:%s">연결 안 됨</span>', GREY)
-    items[id .. "Connect"].Text = on and "다시 연결" or "연결"
+    items[id .. "Connect"].Text = on and "다시 연결" or "연결하기"
     items[id .. "Disconnect"].Enabled = on and true or false
   end
   state("slack", cfg.slack ~= "", cfg.slackChannel ~= "" and cfg.slackChannel or nil)
   state("discord", cfg.discord ~= "", cfg.discordChannel ~= "" and cfg.discordChannel or nil)
   local kakaoOn = cfg.kakao and kakao and kakao.connected()
   state("kakao", kakaoOn, "내 카톡")
-  items.discordUrl.Text = cfg.discord
-  items.slackUrl.Text = cfg.slack
-end
-
-local manualShown = false
-local function showManual(on)
-  manualShown = on
-  for _, id in ipairs(manualIds) do items[id].Hidden = not on end
-  items.manualToggle.Text = on and "주소 칸 닫기" or "주소 직접 넣기"
 end
 
 -- ── 이 컴퓨터 · 진행률: 바꾸면 바로 저장 ──────────────────
@@ -212,11 +211,19 @@ end
 
 -- ── 주소 직접 넣기 ─────────────────────────────────────
 
-function win.On.manualToggle.Clicked(ev) showManual(not manualShown) end
+function win.On.manualToggle.Clicked(ev)
+  mitems.discordUrl.Text = cfg.discord
+  mitems.slackUrl.Text = cfg.slack
+  manual:Show()
+  manual:Raise()
+end
 
-function win.On.manualApply.Clicked(ev)
-  local discord = (items.discordUrl.Text or ""):gsub("^%s+", ""):gsub("%s+$", "")
-  local slack = (items.slackUrl.Text or ""):gsub("^%s+", ""):gsub("%s+$", "")
+function manual.On.manualCancel.Clicked(ev) manual:Hide() end
+function manual.On.RenderNotifierAddress.Close(ev) manual:Hide() end
+
+function manual.On.manualApply.Clicked(ev)
+  local discord = (mitems.discordUrl.Text or ""):gsub("^%s+", ""):gsub("%s+$", "")
+  local slack = (mitems.slackUrl.Text or ""):gsub("^%s+", ""):gsub("%s+$", "")
   if discord ~= "" and not core.validDiscord(discord) then
     say("디스코드 웹훅 주소가 올바르지 않습니다. https://discord.com/api/webhooks/ 로 시작해야 합니다.", "#ff8a80") return
   end
@@ -225,7 +232,7 @@ function win.On.manualApply.Clicked(ev)
   end
   if discord ~= cfg.discord then cfg.discord, cfg.discordChannel = discord, (discord ~= "" and "주소 직접 입력" or "") end
   if slack ~= cfg.slack then cfg.slack, cfg.slackChannel = slack, (slack ~= "" and "주소 직접 입력" or "") end
-  save() showServices() showManual(false) say("주소를 저장했습니다.", GREEN)
+  save() showServices() manual:Hide() say("주소를 저장했습니다.", GREEN)
 end
 
 -- ── 시험 · 닫기 ────────────────────────────────────────
@@ -247,14 +254,11 @@ function win.On.test.Clicked(ev)
   if #failed > 0 then say("보내지 못한 곳: " .. table.concat(failed, ", "), "#ff8a80") else say("시험 알림을 보냈습니다.", GREEN) end
 end
 
-function win.On.close.Clicked(ev) disp:ExitLoop() end
-function win.On.RenderNotifierSettings.Close(ev) disp:ExitLoop() end
+function win.On.close.Clicked(ev) manual:Hide() disp:ExitLoop() end
+function win.On.RenderNotifierSettings.Close(ev) manual:Hide() disp:ExitLoop() end
 
 showServices()
-showManual(false)
--- 윈도우 다빈치는 처음 보여 줄 때 창 크기를 내용에 맞춰 줄여 버리므로, 보여 준 뒤에도 크기를 다시 맞춘다.
-win:Resize({ 720, 600 })
 win:Show()
-win:Resize({ 720, 600 })
 disp:RunLoop()
+manual:Hide()
 win:Hide()
