@@ -49,3 +49,11 @@ geulkkol-v3.11.0
 ## 개인정보처리방침
 
 - [Stillboard](privacy/stillboard.md)
+
+## 클립보드 이미지 넣기
+
+`clipimage/`에 스크립트와 윈도우 설치 프로그램 설정이 있습니다.
+
+- `clipimage-v1.2.3` 태그로 릴리스를 만들면 GitHub Actions가 윈도우 `setup.exe`를 빌드해 그 릴리스에 붙입니다. 맥 `.pkg`는 직접 첨부합니다.
+- 태그 버전과 `clipboard-image-insert.lua` 첫 줄의 버전이 다르면 빌드가 멈춥니다.
+- `clipimage/` 아래 파일을 바꿔 올리면 시험 빌드만 돌고, 결과는 Actions 화면에서 받을 수 있습니다.

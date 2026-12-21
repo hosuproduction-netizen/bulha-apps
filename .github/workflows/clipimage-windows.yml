@@ -1,0 +1,82 @@
+name: 클립보드 이미지 넣기 — Windows 설치 파일
+
+# clipimage-v1.2.3 같은 릴리스를 만들면 setup.exe를 빌드해서 그 릴리스에 붙입니다.
+# clipimage/ 아래 파일이 바뀌면 시험 빌드만 하고 결과는 Actions 화면에 남깁니다.
+on:
+  release:
+    types: [published]
+  push:
+    branches: [main]
+    paths: ["clipimage/**", ".github/workflows/clipimage-windows.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    if: github.event_name != 'release' || startsWith(github.event.release.tag_name, 'clipimage-v')
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 버전 확인
+        id: version
+        run: |
+          $first = Get-Content -Path clipimage/clipboard-image-insert.lua -TotalCount 1 -Encoding utf8
+          if ($first -notmatch '(\d+\.\d+\.\d+)') { throw "스크립트 첫 줄에서 버전을 찾지 못했습니다: $first" }
+          $scriptVersion = $Matches[1]
+          $version = $scriptVersion
+          if ("${{ github.event_name }}" -eq "release") {
+            $version = "${{ github.event.release.tag_name }}".Substring("clipimage-v".Length)
+            if ($version -ne $scriptVersion) { throw "태그 버전($version)과 스크립트 버전($scriptVersion)이 다릅니다." }
+          }
+          "version=$version" >> $env:GITHUB_OUTPUT
+          Write-Host "버전: $version"
+
+      - name: Inno Setup 준비
+        run: |
+          $iscc = Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+          if (-not (Test-Path $iscc)) { throw "ISCC.exe를 찾지 못했습니다." }
+          "ISCC=$iscc" >> $env:GITHUB_ENV
+
+          # 한국어 설치 화면 파일: 설치본에 있으면 그것을, 없으면 Inno Setup 저장소에서 받습니다.
+          $bundled = Join-Path (Split-Path $iscc) "Languages\Korean.isl"
+          if (Test-Path $bundled) {
+            Copy-Item $bundled clipimage/Korean.isl
+          } else {
+            $urls = @(
+              "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/Korean.isl",
+              "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/Unofficial/Korean.isl"
+            )
+            foreach ($url in $urls) {
+              try { Invoke-WebRequest -Uri $url -OutFile clipimage/Korean.isl -ErrorAction Stop; break } catch { }
+            }
+          }
+          if (-not (Test-Path clipimage/Korean.isl)) { throw "Korean.isl을 구하지 못했습니다." }
+
+      - name: setup.exe 빌드
+        working-directory: clipimage
+        run: |
+          & $env:ISCC "/DAppVersion=${{ steps.version.outputs.version }}" installer.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC 실패 ($LASTEXITCODE)" }
+          Get-ChildItem output | Format-Table Name, Length
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clipimage-windows-setup
+          path: clipimage/output/*.exe
+
+      - name: 릴리스에 붙이기
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $exe = (Get-ChildItem clipimage/output/*.exe).FullName
+          gh release upload "${{ github.event.release.tag_name }}" $exe --clobber
