@@ -7,6 +7,5 @@
 - 기능 미리보기: `plugin/<상품 폴더>/feature1~3.mp4`
 - 사용 방법 단계: `plugin/<상품 폴더>/steps/step1~3.mp4`
 
-주소: `https://cdn.jsdelivr.net/gh/hosuproduction-netizen/bulha-apps@main/media/...`
+주소: `https://hosuproduction-netizen.github.io/bulha-apps/media/...` (깃허브 Pages, 올린 뒤 10분 안에 반영)
 
-같은 이름으로 영상을 바꿨다면 캐시를 비워 주세요: `https://purge.jsdelivr.net/gh/hosuproduction-netizen/bulha-apps@main/media/<경로>`
