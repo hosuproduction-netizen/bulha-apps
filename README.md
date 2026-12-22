@@ -37,7 +37,7 @@ https://raw.githubusercontent.com/hosuproduction-netizen/bulha-apps/main/update.
 | Auto 한/영 | `downloads.macos` | 없음 (Mac 전용) |
 
 다음 버전부터는 모든 앱이 `macos` / `windows`를 읽도록 맞출 예정입니다.
-노드마켓 다운로드 버튼은 두 이름을 모두 읽습니다.
+크리킷(Cre:Kit) 다운로드 버튼은 두 이름을 모두 읽습니다.
 
 ### 새 앱을 추가하려면
 
