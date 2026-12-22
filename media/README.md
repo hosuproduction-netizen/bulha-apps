@@ -10,3 +10,8 @@
 
 주소: `https://hosuproduction-netizen.github.io/bulha-apps/media/...` (깃허브 Pages, 올린 뒤 10분 안에 반영)
 
+
+
+## version.txt
+
+영상이나 jpg를 바꿔 올릴 때는 `version.txt`의 값도 새로 바꿔 주세요(예: 지금 시각 `202612221640`). 페이지가 이 값을 주소 끝에 `?v=` 로 붙여서, 브라우저에 남은 예전 파일 대신 새 파일을 불러옵니다.
