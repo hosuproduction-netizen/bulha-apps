@@ -1,0 +1,39 @@
+{
+  "_설명": "EditBox 크리에이터 정보. 새 판매자는 아래처럼 한 덩어리를 더해요. id(따옴표 안 영문)가 주소 maker.html?id=… 가 돼요. name/aliases 는 카페24 상품 '제조사' 칸 이름과 같아야 해요. cover·photo 는 media 폴더 안 경로, featured 는 대표 상품번호, team 은 EditBox 팀 표시 여부예요.",
+  "bulha": {
+    "name": "블하티비",
+    "aliases": ["자체제작", "하이픽셀플러스"],
+    "intro": "다빈치 리졸브 강의 채널 블하티비입니다. 편집하다 필요했던 도구를 직접 만들어 올립니다.",
+    "color": "#FA572A",
+    "cover": "",
+    "photo": "",
+    "youtube": "https://youtube.com/@blehaTV",
+    "instagram": "",
+    "featured": "513",
+    "team": false
+  },
+  "creator-a": {
+    "name": "크리에이터 A",
+    "aliases": [],
+    "intro": "모션 그래픽 템플릿을 만듭니다.",
+    "color": "#3B82F6",
+    "cover": "",
+    "photo": "",
+    "youtube": "",
+    "instagram": "",
+    "featured": "",
+    "team": true
+  },
+  "creator-b": {
+    "name": "크리에이터 B",
+    "aliases": [],
+    "intro": "자막과 타이틀 프리셋을 만듭니다.",
+    "color": "#16A34A",
+    "cover": "",
+    "photo": "",
+    "youtube": "",
+    "instagram": "",
+    "featured": "",
+    "team": true
+  }
+}
