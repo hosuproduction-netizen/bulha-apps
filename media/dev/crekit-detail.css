@@ -346,6 +346,22 @@ body.pp-layout .displaynone { display: none !important; }
 
 .pp-detail .pp-none { margin: 0; padding: 28px 0; border-top: 1px solid #E4E1D8; font-size: 14px; color: #77736A; }
 
+
+@media (max-width: 1024px) {
+  .pp-detail .detailArea { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .pp-detail .infoArea { position: static; }
+}
+@media (max-width: 640px) {
+  body.pp-layout .pp-detail { padding-bottom: 96px; } /* 하단 고정 구매 바에 내용이 가리지 않게 */
+  .pp-detail .pp-crumb,
+  .pp-detail .xans-product-detail,
+  .pp-detail .xans-product-additional,
+  .pp-detail .pp-related { padding-left: 20px !important; padding-right: 20px !important; }
+  .pp-detail .infoArea { padding: 20px !important; }
+  .pp-detail .headingArea h1 { font-size: 24px !important; }
+  .pp-detail .board_title { flex-wrap: wrap; }
+}
+
 /* ---------- 상세설명 블록 (상품 상세설명 HTML에서 쓰는 모양) ---------- */
 .pp-desc { color: #4A4740; font-size: 15px; line-height: 1.75; word-break: keep-all; }
 .pp-desc__section { padding: 0 0 64px; }
