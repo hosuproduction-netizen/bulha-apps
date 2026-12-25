@@ -2,7 +2,7 @@
 .mk-row{overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}
 .mk-track{display:flex;gap:16px;width:max-content;padding-right:16px;animation:mk-flow 70s linear infinite}
 .mk-row:hover .mk-track{animation-play-state:paused}
-@keyframes mk-flow{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes mk-flow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .plugin-page.pp-v2 a.mk-big{position:relative;flex:none;display:flex;flex-direction:column;justify-content:flex-end;width:300px;height:380px;padding:24px;overflow:hidden;border-radius:18px;background:#3a3a3a center/cover no-repeat;color:#fff !important;isolation:isolate}
 .mk-big::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(20,18,15,.75),rgba(20,18,15,.05) 55%);transition:background .25s}
 .mk-big:hover::before{background:linear-gradient(to top,rgba(20,18,15,.85),rgba(20,18,15,.2) 60%)}
