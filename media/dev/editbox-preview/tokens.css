@@ -1,0 +1,68 @@
+/* =========================================================
+   EditBox 디자인 기준 (시안)
+   글자 6단계 12 · 14 · 16 · 20 · 28 · 44 (휴대폰 제목 24 · 30)
+   간격 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 80
+   모서리 8(작은 표시·탭) · 14(카드·상자) · 20(큰 상자·배너) · 끝까지 둥글게(버튼·검색창)
+   색: 강조는 주황 하나 (버튼 · 무료 가격). 주황 위 글씨·주황 글씨는 18px 이상 굵게(큰 글씨 기준 3:1)
+       보조 글자는 #77736A(4.5:1 이상). 연한 회색 #A29D92 는 글자에 쓰지 않아요
+   누르는 곳: 최소 높이 44px, 눌리는 글자에는 화살표 표시
+   ========================================================= */
+:root { --t-xs: 12px; --t-s: 14px; --t-m: 16px; --t-l: 20px; --t-xl: 28px; --t-2xl: 44px;
+        --r-s: 8px; --r-m: 14px; --r-l: 20px; }
+
+/* 1·5 글자 위계 */
+.mk-c h1 { font-size: var(--t-2xl) !important; line-height: 1.2; }
+.mk-big strong { font-size: var(--t-xl) !important; }
+.plugin-page.pp-v2 .ck-products__head .ck-title { font-size: var(--t-xl); }
+.plugin-page.pp-v2 .ck-products__head .pp-tab { font-size: var(--t-m); }
+.plugin-page.pp-v2 .ck-count { font-size: var(--t-s); color: var(--ck-sub); }
+.plugin-page.pp-v2 .pp-name { font-size: var(--t-l) !important; line-height: 1.35 !important; }
+.plugin-page.pp-v2 .pp-body .pp-line { margin-top: 8px; font-size: var(--t-s); line-height: 1.6; }
+.plugin-page.pp-v2 .pp-by { font-size: var(--t-s); }
+.plugin-page.pp-v2 .ck-band__text { font-size: var(--t-m); }
+.plugin-page.pp-v2 .ck-band__text strong { font-size: var(--t-l); }
+.ck-footer__biz { font-size: var(--t-xs); }
+
+/* 4 명도 대비: 연한 회색 글자 → 보조 회색, 주황 글씨는 크고 굵게 */
+.plugin-page.pp-v2 .ck-search input::placeholder { color: #77736A; }
+.ck-footer__biz dt, .ck-footer .ck-copy { color: #77736A !important; }
+.plugin-page.pp-v2 .pp-cost { font-size: var(--t-l) !important; font-weight: 800; }
+.plugin-page.pp-v2 .ck-search button { font-size: 18px; font-weight: 800; }
+.plugin-page.pp-v2 .ck-btn { min-height: 48px; font-size: 18px; font-weight: 800; }
+
+/* 3 모서리 3단계 */
+.plugin-page.pp-v2 a.mk-big { border-radius: var(--r-l) !important; }
+.plugin-page.pp-v2 .pp-card { border-radius: var(--r-m); }
+.plugin-page.pp-v2 .ck-products__head .pp-tab { border-radius: var(--r-s); }
+.plugin-page.pp-v2 .ck-band__inner { border-radius: var(--r-l); }
+.plugin-page.pp-v2 .pp-thumb img.pp-app { border-radius: var(--r-s) !important; }
+
+/* 6 간격 */
+.plugin-page.pp-v2 .pp-body { padding: 16px 24px 24px; }
+.plugin-page.pp-v2 .pp-meta { padding-top: 16px; }
+.plugin-page.pp-v2 .pp-grid { column-gap: 24px; }
+.plugin-page.pp-v2 .ck-band__inner { padding: 32px 48px; }
+
+/* 7 누르는 곳: 탭 44px, 만든 사람 이름에 화살표 */
+.plugin-page.pp-v2 .ck-products__head .pp-tab { min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; }
+.plugin-page.pp-v2 .pp-by[data-ck-href]::after,
+.plugin-page.pp-v2 .pp-by::after { content: '›'; margin-left: 2px; font-size: 16px; line-height: 1; color: #77736A; }
+.plugin-page.pp-v2 .pp-by:hover { color: var(--ck-ink); }
+.ck-footer__links a { display: inline-flex; align-items: center; min-height: 44px; }
+.ck-header .ck-util a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 767px) {
+  .mk-c h1 { font-size: 30px !important; }
+  .mk-big strong { font-size: var(--t-m) !important; }
+  .plugin-page.pp-v2 a.mk-big { border-radius: var(--r-m) !important; }
+  .plugin-page.pp-v2 .ck-products__head .ck-title { font-size: 24px; }
+  .plugin-page.pp-v2 .ck-products__head .pp-tab { font-size: var(--t-s); padding: 0 12px; }
+  .plugin-page.pp-v2 .pp-name { font-size: var(--t-m) !important; }
+  .plugin-page.pp-v2 .pp-body { padding: 8px 0 0; }
+  .plugin-page.pp-v2 .pp-meta { padding-top: 4px; }
+  .plugin-page.pp-v2 .pp-cost { font-size: var(--t-l) !important; }
+  .plugin-page.pp-v2 .pp-thumb { border-radius: var(--r-m); }
+  .plugin-page.pp-v2 .pp-grid { column-gap: 12px; }
+  .plugin-page.pp-v2 .ck-search button { padding: 0 16px; }
+  .plugin-page.pp-v2 .ck-band__inner { padding: 24px; }
+}
