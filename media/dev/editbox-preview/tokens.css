@@ -3,7 +3,7 @@
    글자 6단계 12 · 14 · 16 · 20 · 28 · 44 (휴대폰 제목 24 · 30)
    간격 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 80
    모서리 8(작은 표시·탭) · 14(카드·상자) · 20(큰 상자·배너) · 끝까지 둥글게(버튼·검색창)
-   색: 강조는 주황 하나 (버튼 · 무료 가격). 주황 위 글씨·주황 글씨는 19px 이상 굵게(큰 글씨 기준 18.7px 굵게 · 3:1)
+   색: 강조는 주황 하나 (버튼 · 무료 가격). 주황 위 글씨는 19px 이상 굵게(큰 글씨 기준 3:1), 작은 주황 글씨는 진한 주황 #DB3305
        보조 글자는 #77736A(4.5:1 이상). 연한 회색 #A29D92 는 글자에 쓰지 않아요
    누르는 곳: 최소 높이 44px, 눌리는 글자에는 화살표 표시
    ========================================================= */
@@ -26,7 +26,8 @@
 /* 4 명도 대비: 연한 회색 글자 → 보조 회색, 주황 글씨는 크고 굵게 */
 .plugin-page.pp-v2 .ck-search input::placeholder { color: #77736A; }
 .ck-footer__biz dt, .ck-footer .ck-copy { color: #77736A !important; }
-.plugin-page.pp-v2 .pp-cost { font-size: 19px !important; font-weight: 800; }
+.plugin-page.pp-v2 .pp-cost { font-size: var(--t-m) !important; font-weight: 800; }
+.plugin-page.pp-v2 .pp-cost.is-free { color: #DB3305; }   /* 작은 주황 글씨는 진한 주황으로 (4.5:1 이상) */
 .plugin-page.pp-v2 .ck-search button { font-size: 19px; font-weight: 800; }
 .plugin-page.pp-v2 .ck-btn { min-height: 48px; font-size: 19px; font-weight: 800; }
 
@@ -60,7 +61,6 @@
   .plugin-page.pp-v2 .pp-name { font-size: var(--t-m) !important; }
   .plugin-page.pp-v2 .pp-body { padding: 8px 0 0; }
   .plugin-page.pp-v2 .pp-meta { padding-top: 4px; }
-  .plugin-page.pp-v2 .pp-cost { font-size: 19px !important; }
   .plugin-page.pp-v2 .pp-thumb { border-radius: var(--r-m); }
   .plugin-page.pp-v2 .pp-grid { column-gap: 12px; }
   .plugin-page.pp-v2 .ck-search button { padding: 0 16px; }
