@@ -1,0 +1,403 @@
+/* =========================================================
+   EditBox 네오 브루탈리즘 시안 (brutal.css)
+   crekit.css 다음에 불러와 덮어씁니다. body에 .eb 클래스.
+   색: 오프화이트 #FFFEF8 · 라임 #D9F85B · 블랙 #181818
+       핑크 #FFC8DA(입점 영역만) · 보조 글자 #6B6B6B
+   ========================================================= */
+
+@font-face {
+  font-family: 'EB Display';
+  src: url('fonts/archivo-black-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+body.eb {
+  --eb-bg: #FFFEF8;
+  --eb-lime: #D9F85B;
+  --eb-ink: #181818;
+  --eb-pink: #FFC8DA;
+  --eb-sub: #6B6B6B;      /* #777777은 오프화이트 위에서 4.4:1이라 조금 진하게 */
+  --eb-line: 1.5px solid #181818;
+  --eb-line2: 2px solid #181818;
+  --eb-display: 'EB Display', 'Pretendard Variable', Pretendard, sans-serif;
+  --ck-bg: #FFFEF8;
+  --ck-ink: #181818;
+  --ck-sub: #6B6B6B;
+  --ck-point: #181818;
+  margin: 0;
+  background: var(--eb-bg) !important;
+  color: var(--eb-ink);
+}
+
+/* ---------- 로고 (굵은 워드마크) ---------- */
+body.eb .eb-logo {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--eb-display);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -.02em;
+  line-height: 1;
+  color: var(--eb-ink);
+}
+body.eb .eb-logo span {
+  margin-left: 2px;
+  padding: 3px 6px 4px;
+  border: var(--eb-line2);
+  background: var(--eb-lime);
+  color: var(--eb-ink);
+}
+
+/* ---------- 헤더 ---------- */
+body.eb .ck-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--eb-bg);
+  border-bottom: var(--eb-line);
+  box-shadow: none;
+}
+body.eb .ck-header__inner { height: 64px; }
+body.eb .ck-header .ck-util { gap: 4px; }
+body.eb .ck-header .ck-util a {
+  padding: 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--eb-ink);
+}
+body.eb .ck-header .ck-util a:first-child {
+  margin-right: 6px;
+  border: var(--eb-line);
+  min-height: 38px;
+  padding: 0 14px;
+}
+body.eb .ck-header .ck-util a:hover { text-decoration: underline; text-underline-offset: 4px; }
+body.eb .ck-header .ck-util a:first-child:hover { background: var(--eb-lime); text-decoration: none; }
+
+/* ---------- 메인 영역 (라임) ---------- */
+body.eb .plugin-page.pp-v2 .eb-hero {
+  padding: 48px 0 40px;
+  background: var(--eb-lime);
+  border-bottom: var(--eb-line);
+}
+body.eb .plugin-page.pp-v2 .eb-hero__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 480px);
+  align-items: end;
+  gap: 32px 48px;
+  max-width: var(--ck-wide);
+  margin: 0 auto;
+  padding: 0 var(--ck-pad);
+}
+body.eb .plugin-page.pp-v2 .eb-hero__title {
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  font-family: var(--eb-display);
+  font-size: clamp(64px, 8.4vw, 124px);
+  font-weight: 400;
+  line-height: .88;
+  letter-spacing: -.035em;
+  color: var(--eb-ink);
+  text-wrap: nowrap;
+}
+body.eb .plugin-page.pp-v2 .eb-hero__side .ck-hero3__sub {
+  margin: 0 0 12px;
+  padding: 0;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--eb-ink);
+}
+body.eb .plugin-page.pp-v2 .eb-hero__side .ck-hero3__search { max-width: none; margin: 0; padding: 0; }
+
+/* 검색창: 흰 바탕 · 검은 테두리 · 직각 */
+body.eb .plugin-page.pp-v2 .ck-search {
+  height: 60px;
+  padding: 0 0 0 18px;
+  border: var(--eb-line2);
+  border-radius: 0;
+  background: #FFFFFF;
+  box-shadow: none;
+}
+body.eb .plugin-page.pp-v2 .ck-search:focus-within { border-color: var(--eb-ink); box-shadow: 4px 4px 0 var(--eb-ink); }
+body.eb .plugin-page.pp-v2 .ck-search__icon { stroke: var(--eb-ink); }
+body.eb .plugin-page.pp-v2 .ck-search input { font-size: 16px; color: var(--eb-ink); }
+body.eb .plugin-page.pp-v2 .ck-search input::placeholder { color: var(--eb-sub); }
+body.eb .plugin-page.pp-v2 .ck-search button {
+  align-self: stretch;
+  height: auto;
+  margin: 0;
+  padding: 0 24px;
+  border: 0;
+  border-left: var(--eb-line2);
+  border-radius: 0;
+  background: var(--eb-ink);
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 700;
+}
+body.eb .plugin-page.pp-v2 .ck-search button:hover { background: #333333; }
+
+/* 흐르는 테마 상자 */
+body.eb .plugin-page.pp-v2 .eb-hero__label {
+  max-width: var(--ck-wide);
+  margin: 40px auto 12px;
+  padding: 0 var(--ck-pad);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--eb-ink);
+}
+body.eb .plugin-page.pp-v2 .eb-hero .ck-flow { min-height: 140px; }
+body.eb .plugin-page.pp-v2 .eb-hero .ck-flow__row { -webkit-mask-image: none; mask-image: none; }
+body.eb .plugin-page.pp-v2 .eb-hero .ck-flow__track { gap: 12px; padding-right: 12px; }
+body.eb .plugin-page.pp-v2 .eb-hero a.ck-flow__item {
+  width: 224px;
+  height: 140px;
+  padding: 0;
+  border: var(--eb-line2);
+  border-radius: 0;
+  background-color: var(--eb-ink);
+}
+body.eb .plugin-page.pp-v2 .eb-hero .ck-flow__item::before { display: none; }
+body.eb .plugin-page.pp-v2 .eb-hero .ck-flow__item strong {
+  position: absolute;
+  left: -2px;
+  bottom: -2px;
+  padding: 6px 10px 7px;
+  border: var(--eb-line2);
+  background: var(--eb-bg);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--eb-ink);
+}
+body.eb .plugin-page.pp-v2 .eb-hero .ck-flow__item:hover strong { background: var(--eb-ink); color: #FFFFFF; }
+
+/* ---------- 카테고리 + 목록 머리 ---------- */
+body.eb .plugin-page.pp-v2 .ck-hero3 + .ck-products { padding-top: 0; padding-bottom: 80px; }
+body.eb .plugin-page.pp-v2 .ck-products__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 16px;
+  margin: 0 0 24px;
+}
+body.eb .plugin-page.pp-v2 .ck-products__head .pp-tabs {
+  order: -1;
+  flex: 0 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 32px;
+  padding: 20px 0;
+  border-bottom: var(--eb-line);
+}
+body.eb .plugin-page.pp-v2 .ck-products__head .pp-tab {
+  height: 40px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: var(--eb-line);
+  border-radius: 0;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--eb-ink);
+}
+body.eb .plugin-page.pp-v2 .ck-products__head .pp-tab:hover { background: var(--eb-lime); color: var(--eb-ink); }
+body.eb .plugin-page.pp-v2 .ck-products__head .pp-tab.is-active { background: var(--eb-ink); color: #FFFFFF; }
+body.eb .plugin-page.pp-v2 .ck-products__head .ck-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+body.eb .plugin-page.pp-v2 .ck-count { margin: 0; font-size: 15px; font-weight: 600; color: var(--eb-sub); }
+
+/* ---------- 상품 카드 ---------- */
+body.eb .plugin-page.pp-v2 .pp-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+body.eb .plugin-page.pp-v2 .pp-card { min-width: 0; }
+body.eb .plugin-page.pp-v2 .pp-card,
+body.eb .plugin-page.pp-v2 .pp-card__link,
+body.eb .plugin-page.pp-v2 .pp-thumb { border-radius: 0 !important; }
+body.eb .plugin-page.pp-v2 .pp-card__link { overflow: hidden; }
+body.eb .plugin-page.pp-v2 .pp-card__link {
+  height: 100%;
+  border: var(--eb-line);
+  background: #FFFFFF;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+@media (hover: hover) {
+  body.eb .plugin-page.pp-v2 .pp-card__link:hover { transform: translate(-3px, -3px); box-shadow: 4px 4px 0 var(--eb-ink); }
+}
+body.eb .plugin-page.pp-v2 .pp-card__link:focus-visible { outline: 3px solid var(--eb-ink); outline-offset: 3px; }
+body.eb .plugin-page.pp-v2 .pp-thumb {
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+  border-bottom: var(--eb-line);
+  background: #EDECE4;
+}
+body.eb .plugin-page.pp-v2 .pp-card__link:hover .pp-thumb img:not(.pp-app),
+body.eb .plugin-page.pp-v2 .pp-card__link:hover .pp-video { transform: none; }
+body.eb .plugin-page.pp-v2 .pp-play { border-radius: 0; border: var(--eb-line); background: #FFFFFF; }
+body.eb .plugin-page.pp-v2 .pp-play::after { left: 10px; top: 8px; }
+
+/* 글 순서: 제작자 → 상품명 → 짧은 소개 → 유형 · 가격 */
+body.eb .plugin-page.pp-v2 .pp-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "by by" "name name" "line line" "kind cost";
+  align-content: start;
+  padding: 14px 16px 16px;
+}
+body.eb .plugin-page.pp-v2 .pp-meta { display: contents; }
+body.eb .plugin-page.pp-v2 .pp-by { grid-area: by; margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--eb-sub); }
+body.eb .plugin-page.pp-v2 .pp-by i { border-radius: 0; background: var(--eb-ink); color: #FFFFFF; }
+body.eb .plugin-page.pp-v2 .pp-name {
+  grid-area: name;
+  font-size: 18px !important;
+  line-height: 1.35 !important;
+  font-weight: 800 !important;
+  color: var(--eb-ink) !important;
+}
+body.eb .plugin-page.pp-v2 .pp-card__link:hover .pp-name { color: var(--eb-ink) !important; }
+body.eb .plugin-page.pp-v2 .pp-body .pp-line {
+  display: -webkit-box;
+  grid-area: line;
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #4A4A4A;
+  -webkit-line-clamp: 2;
+}
+body.eb .plugin-page.pp-v2 .pp-body .pp-kind {
+  display: flex;
+  grid-area: kind;
+  align-self: end;
+  margin: 16px 0 0;
+}
+body.eb .plugin-page.pp-v2 .pp-kind > span:first-child {
+  padding: 3px 7px;
+  border: var(--eb-line);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--eb-ink);
+}
+body.eb .plugin-page.pp-v2 .pp-kind__maker { display: none; }
+body.eb .plugin-page.pp-v2 .pp-cost {
+  grid-area: cost;
+  align-self: end;
+  margin: 16px 0 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--eb-ink);
+}
+body.eb .plugin-page.pp-v2 .pp-cost.is-free {
+  padding: 3px 8px;
+  border: var(--eb-line);
+  background: var(--eb-lime);
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--eb-ink);
+}
+
+/* ---------- 크리에이터 입점 (핑크) ---------- */
+body.eb .plugin-page.pp-v2 .ck-band { margin-bottom: 80px; }
+body.eb .plugin-page.pp-v2 .ck-band__inner {
+  padding: 28px 32px;
+  border: var(--eb-line2);
+  border-radius: 0;
+  background: var(--eb-pink);
+}
+body.eb .plugin-page.pp-v2 .ck-band__text { font-size: 16px; color: var(--eb-ink); }
+body.eb .plugin-page.pp-v2 .ck-band__text strong { margin-right: 12px; font-size: 22px; font-weight: 800; color: var(--eb-ink); }
+body.eb .plugin-page.pp-v2 .ck-band .ck-btn {
+  min-height: 48px;
+  padding: 0 24px;
+  border: var(--eb-line2);
+  border-radius: 0;
+  background: var(--eb-ink);
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 700;
+}
+body.eb .plugin-page.pp-v2 .ck-band .ck-btn:hover { background: #FFFFFF; color: var(--eb-ink); }
+
+/* ---------- 푸터 ---------- */
+body.eb .ck-footer { background: var(--eb-bg); border-top: var(--eb-line); color: var(--eb-sub); }
+body.eb .ck-footer__brand .eb-logo { margin-bottom: 12px; font-size: 22px; }
+body.eb .ck-footer__links { color: var(--eb-ink); font-weight: 600; }
+body.eb .ck-footer__links a:hover { color: var(--eb-ink); text-decoration: underline; text-underline-offset: 4px; }
+body.eb .ck-footer__top { border-bottom: var(--eb-line); }
+body.eb .ck-footer__biz dt { color: var(--eb-sub); }
+body.eb .ck-footer__biz dd { color: #444444; }
+body.eb .ck-footer .ck-copy { color: var(--eb-sub); }
+
+/* ---------- 화면 크기별 ---------- */
+@media (max-width: 1100px) {
+  body.eb .plugin-page.pp-v2 .pp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body.eb .plugin-page.pp-v2 .eb-hero__top { grid-template-columns: minmax(0, 1fr); }
+  body.eb .plugin-page.pp-v2 .eb-hero__side { max-width: 560px; }
+}
+@media (max-width: 900px) {
+  body.eb .plugin-page.pp-v2 .pp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  body.eb .ck-header__inner { height: 56px; }
+  body.eb .eb-logo { font-size: 20px; }
+  body.eb .ck-header .ck-util a { padding: 0 8px; font-size: 14px; }
+  body.eb .ck-header .ck-util a:first-child { min-height: 34px; margin-right: 2px; padding: 0 10px; }
+
+  body.eb .plugin-page.pp-v2 .eb-hero { padding: 28px 0 24px; }
+  body.eb .plugin-page.pp-v2 .eb-hero__top { gap: 20px; }
+  body.eb .plugin-page.pp-v2 .eb-hero__title { font-size: clamp(44px, 14.5vw, 64px); }
+  body.eb .plugin-page.pp-v2 .eb-hero__side .ck-hero3__sub { font-size: 15px; }
+  body.eb .plugin-page.pp-v2 .ck-search { height: 52px; padding-left: 14px; }
+  body.eb .plugin-page.pp-v2 .ck-search button { padding: 0 18px; font-size: 15px; }
+  body.eb .plugin-page.pp-v2 .eb-hero__label { margin: 28px auto 10px; font-size: 13px; }
+  body.eb .plugin-page.pp-v2 .eb-hero .ck-flow { min-height: 96px; }
+  body.eb .plugin-page.pp-v2 .eb-hero .ck-flow__track { gap: 8px; padding-right: 8px; }
+  body.eb .plugin-page.pp-v2 .eb-hero a.ck-flow__item { width: 150px; height: 96px; border-width: 1.5px; }
+  body.eb .plugin-page.pp-v2 .eb-hero .ck-flow__item strong { padding: 4px 8px 5px; border-width: 1.5px; font-size: 13px; }
+
+  body.eb .plugin-page.pp-v2 .ck-hero3 + .ck-products { padding-bottom: 56px; }
+  body.eb .plugin-page.pp-v2 .ck-products__head .pp-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    flex: 0 0 calc(100% + var(--ck-pad) * 2);
+    margin: 0 calc(var(--ck-pad) * -1) 24px;
+    padding: 14px var(--ck-pad);
+    scrollbar-width: none;
+  }
+  body.eb .plugin-page.pp-v2 .ck-products__head .pp-tab { flex: none; height: 38px; min-height: 38px; padding: 0 14px; font-size: 14px; }
+  body.eb .plugin-page.pp-v2 .ck-products__head .ck-title { font-size: 22px; }
+  body.eb .plugin-page.pp-v2 .ck-count { margin-left: auto; font-size: 13px; }
+
+  body.eb .plugin-page.pp-v2 .pp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  body.eb .plugin-page.pp-v2 .pp-thumb { overflow: hidden; border-radius: 0; border-bottom: var(--eb-line); }
+  body.eb .plugin-page.pp-v2 .pp-body { padding: 10px 10px 12px; }
+  body.eb .plugin-page.pp-v2 .pp-by { display: inline-flex; margin-bottom: 4px; font-size: 12px; }
+  body.eb .plugin-page.pp-v2 .pp-name {
+    font-size: 15px !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  body.eb .plugin-page.pp-v2 .pp-body .pp-line { display: none; }
+  body.eb .plugin-page.pp-v2 .pp-body .pp-kind { margin-top: 10px; }
+  body.eb .plugin-page.pp-v2 .pp-kind > span:first-child { padding: 2px 5px; font-size: 11px; }
+  body.eb .plugin-page.pp-v2 .pp-cost { margin-top: 10px; font-size: 15px; }
+  body.eb .plugin-page.pp-v2 .pp-cost.is-free { padding: 2px 6px; font-size: 12px; }
+
+  body.eb .plugin-page.pp-v2 .ck-band { margin-bottom: 56px; }
+  body.eb .plugin-page.pp-v2 .ck-band__inner { padding: 22px 20px; }
+  body.eb .plugin-page.pp-v2 .ck-band__text strong { display: block; margin: 0 0 4px; font-size: 20px; }
+  body.eb .plugin-page.pp-v2 .ck-band .ck-btn { width: 100%; justify-content: center; }
+}
