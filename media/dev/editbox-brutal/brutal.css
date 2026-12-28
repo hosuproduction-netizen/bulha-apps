@@ -401,3 +401,221 @@ body.eb .ck-footer .ck-copy { color: var(--eb-sub); }
   body.eb .plugin-page.pp-v2 .ck-band__text strong { display: block; margin: 0 0 4px; font-size: 20px; }
   body.eb .plugin-page.pp-v2 .ck-band .ck-btn { width: 100%; justify-content: center; }
 }
+
+/* =========================================================
+   테마 페이지 (theme.html)
+   ========================================================= */
+body.eb .plugin-page.pp-v2 .ck-themehero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: stretch;
+  gap: 40px;
+  max-width: none;
+  margin: 0;
+  padding: 40px max(var(--ck-pad), calc((100% - var(--ck-wide)) / 2 + var(--ck-pad)));
+  background: var(--eb-lime);
+  border-bottom: var(--eb-line);
+}
+body.eb .plugin-page.pp-v2 .ck-themehero[hidden] { display: none; }
+body.eb .plugin-page.pp-v2 .ck-themehero__bg {
+  order: 2;
+  height: 280px;
+  border: var(--eb-line2);
+  border-radius: 0;
+}
+body.eb .plugin-page.pp-v2 .ck-themehero__bg::after { display: none; }
+body.eb .plugin-page.pp-v2 .ck-themehero__text {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: var(--eb-ink);
+}
+body.eb .plugin-page.pp-v2 .ck-themehero__kicker {
+  align-self: flex-start;
+  margin: 0 0 16px;
+  padding: 4px 10px;
+  border: var(--eb-line);
+  background: var(--eb-bg);
+  font-size: 13px;
+  font-weight: 800;
+  opacity: 1;
+}
+body.eb .plugin-page.pp-v2 .ck-themehero__name {
+  margin: 0 0 12px;
+  font-size: clamp(48px, 5.6vw, 80px);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -.05em;
+  color: var(--eb-ink);
+}
+body.eb .plugin-page.pp-v2 .ck-themehero__intro { font-size: 17px; font-weight: 500; opacity: 1; color: var(--eb-ink); }
+body.eb .plugin-page.pp-v2 .ck-themehero + .ck-products { padding-top: 0; }
+
+/* =========================================================
+   크리에이터 페이지 (maker.html) — 대표 색은 띠와 프로필 사진 칸에만
+   ========================================================= */
+body.eb .plugin-page.pp-v2 .ck-maker {
+  max-width: none;
+  padding: 0;
+  border-bottom: var(--eb-line);
+}
+body.eb .plugin-page.pp-v2 .ck-maker__cover {
+  height: 140px;
+  border-radius: 0;
+  border-bottom: var(--eb-line);
+  background-color: var(--maker);
+  background-image: none;
+}
+body.eb .plugin-page.pp-v2 .ck-maker__inner {
+  align-items: flex-end;
+  gap: 28px;
+  max-width: var(--ck-wide);
+  margin: -64px auto 0;
+  padding: 0 var(--ck-pad) 36px;
+}
+body.eb .plugin-page.pp-v2 .ck-maker__avatar {
+  width: 136px;
+  height: 136px;
+  border: var(--eb-line2);
+  border-radius: 0;
+  box-shadow: 6px 6px 0 var(--eb-ink);
+  font-family: var(--ck-font);
+  font-size: 56px;
+  font-weight: 900;
+}
+body.eb .plugin-page.pp-v2 .ck-maker__info { padding-top: 0; }
+body.eb .plugin-page.pp-v2 .ck-maker h1 { margin-bottom: 10px; font-size: 44px; font-weight: 900; letter-spacing: -.045em; }
+body.eb .plugin-page.pp-v2 .ck-maker__team { height: 28px; border: 0; border-radius: 0; background: var(--eb-ink); color: #FFFFFF; font-size: 13px; }
+body.eb .plugin-page.pp-v2 .ck-maker__intro { font-size: 16px; color: #3A3A3A; }
+body.eb .plugin-page.pp-v2 .ck-maker__link { height: 40px; border: var(--eb-line); border-radius: 0; background: #FFFFFF; }
+body.eb .plugin-page.pp-v2 .ck-maker__link::before { border-radius: 0; }
+body.eb .plugin-page.pp-v2 .ck-maker__link:hover { background: var(--eb-lime); }
+
+body.eb .plugin-page.pp-v2 .ck-feature {
+  gap: 0;
+  margin-top: 48px;
+  padding: 0;
+  max-width: calc(var(--ck-wide) - var(--ck-pad) * 2);
+  border: var(--eb-line2);
+  background: #FFFFFF;
+}
+body.eb .plugin-page.pp-v2 .ck-feature__media { border: 0; border-right: var(--eb-line2); border-radius: 0; }
+body.eb .plugin-page.pp-v2 .ck-feature__text { padding: 40px; }
+body.eb .plugin-page.pp-v2 .ck-feature .ck-kicker {
+  display: inline-block;
+  padding: 4px 10px;
+  border: var(--eb-line);
+  background: var(--eb-lime);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--eb-ink);
+}
+body.eb .plugin-page.pp-v2 .ck-feature__lead { color: #4A4A4A; }
+body.eb .plugin-page.pp-v2 .ck-feature__price.is-free { padding: 3px 8px; border: var(--eb-line); background: var(--eb-lime); font-size: 15px; color: var(--eb-ink); }
+body.eb .plugin-page.pp-v2 .ck-feature__btn {
+  min-height: 52px;
+  border: var(--eb-line2);
+  border-radius: 0;
+  background: var(--eb-ink);
+  color: #FFFFFF;
+}
+body.eb .plugin-page.pp-v2 .ck-feature__btn:hover { background: #FFFFFF; color: var(--eb-ink); }
+body.eb .plugin-page.pp-v2 .ck-feature + .ck-products,
+body.eb .plugin-page.pp-v2 .ck-maker + .ck-feature[hidden] + .ck-products { padding-top: 24px; }
+
+/* =========================================================
+   상품 상세 (detail.html)
+   ========================================================= */
+body.eb .pp-detail .pp-crumb { color: var(--eb-sub); }
+body.eb .pp-detail .pp-crumb__current { color: var(--eb-ink); font-weight: 700; }
+body.eb .pp-detail .imgArea .thumbnail,
+body.eb .pp-detail .pp-mainvideo { border: var(--eb-line2); border-radius: 0; background: #EDECE4; }
+body.eb .pp-detail .pp-thumbs__item { border: var(--eb-line); border-radius: 0; opacity: .55; }
+body.eb .pp-detail .pp-thumbs__item.is-active { opacity: 1; border: var(--eb-line2); box-shadow: 3px 3px 0 var(--eb-ink); border-color: var(--eb-ink); }
+body.eb .pp-detail .pp-thumbs__item:focus-visible { outline-color: var(--eb-ink); }
+body.eb .pp-detail .pp-thumbs__item--video::before { border-radius: 0; background: #FFFFFF; }
+
+body.eb .pp-detail .infoArea {
+  top: 88px;
+  border: var(--eb-line2) !important;
+  border-radius: 0 !important;
+  box-shadow: 6px 6px 0 var(--eb-ink);
+}
+body.eb .pp-detail .headingArea h1 { font-size: 30px !important; font-weight: 900 !important; letter-spacing: -.04em; color: var(--eb-ink) !important; }
+body.eb .pp-detail .pp-lead { color: #3A3A3A; }
+body.eb .pp-detail .productAction .btnSubmit,
+body.eb .pp-detail #orderFixArea .btnSubmit {
+  border: var(--eb-line2) !important;
+  border-radius: 0 !important;
+  background: var(--eb-lime) !important;
+  color: var(--eb-ink) !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+}
+body.eb .pp-detail .productAction .btnSubmit:hover { background: var(--eb-ink) !important; color: #FFFFFF !important; }
+body.eb .pp-detail .productAction .btnNormal,
+body.eb .pp-detail #orderFixArea .btnNormal {
+  border: var(--eb-line2) !important;
+  border-radius: 0 !important;
+  background: #FFFFFF !important;
+  color: var(--eb-ink) !important;
+}
+body.eb .pp-detail .productAction .btnNormal:hover { background: #F2F1EA !important; }
+body.eb .pp-detail .productAction .actionWish { border: 0 !important; background: transparent !important; color: var(--eb-sub) !important; text-decoration: underline; text-underline-offset: 3px; }
+body.eb .pp-detail .pp-assure { border-top: var(--eb-line); color: #4A4A4A; }
+body.eb .pp-detail .pp-assure li::before { color: var(--eb-ink); font-weight: 900; }
+body.eb .pp-detail #orderFixArea { background: var(--eb-bg) !important; border-top: var(--eb-line2) !important; }
+
+/* 소제목: 왼쪽 주황 막대 → 라임 형광펜 */
+body.eb .plugin-page.pp-detail .pp-title,
+body.eb .plugin-page.pp-creator .pp-title {
+  display: inline-block;
+  padding: 0 4px;
+  border-left: 0;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -.035em;
+  color: var(--eb-ink);
+  background: linear-gradient(transparent 58%, var(--eb-lime) 58%);
+}
+body.eb .pp-desc__intro { font-size: 19px; font-weight: 500; }
+body.eb .pp-desc__media,
+body.eb .pp-desc__steps li,
+body.eb .pp-desc__box { border: var(--eb-line) !important; border-radius: 0 !important; }
+body.eb .pp-desc__media video,
+body.eb .pp-desc__media img { border-bottom: var(--eb-line); }
+body.eb .pp-desc__media figcaption { color: #4A4A4A; }
+body.eb .pp-desc__media figcaption strong,
+body.eb .pp-desc__steps strong,
+body.eb .pp-desc__box h3 { font-weight: 800; color: var(--eb-ink); }
+body.eb .pp-desc__steps p,
+body.eb .pp-desc__box ul { color: #4A4A4A; }
+body.eb .pp-desc__num { border-radius: 0; background: var(--eb-ink); color: #FFFFFF; }
+body.eb .pp-detail .pp-desc__box li::marker { color: var(--eb-ink); }
+body.eb .pp-desc__faq { border-top: var(--eb-line); }
+body.eb .pp-desc__faq:last-child { border-bottom: var(--eb-line); }
+body.eb .pp-desc__faq summary { font-weight: 700; }
+body.eb .pp-desc__faq summary::after { color: var(--eb-ink); font-weight: 900; }
+body.eb .pp-desc__faq p { color: #4A4A4A; }
+body.eb .pp-detail .ec-base-fold { border: var(--eb-line) !important; border-radius: 0 !important; }
+body.eb .pp-detail .ec-base-button .btnNormalFix,
+body.eb .pp-detail .ec-base-button a { border-radius: 0 !important; border: var(--eb-line) !important; color: var(--eb-ink) !important; background: #FFFFFF !important; }
+
+@media (max-width: 767px) {
+  body.eb .plugin-page.pp-v2 .ck-themehero { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 20px; padding-bottom: 28px; }
+  body.eb .plugin-page.pp-v2 .ck-themehero__bg { order: 0; height: 170px; border-width: 1.5px; }
+  body.eb .plugin-page.pp-v2 .ck-themehero__kicker { margin-bottom: 10px; }
+  body.eb .plugin-page.pp-v2 .ck-themehero__name { font-size: 44px; }
+  body.eb .plugin-page.pp-v2 .ck-themehero__intro { font-size: 15px; }
+
+  body.eb .plugin-page.pp-v2 .ck-maker__cover { height: 88px; }
+  body.eb .plugin-page.pp-v2 .ck-maker__inner { align-items: flex-start; gap: 16px; margin-top: -44px; padding-bottom: 28px; }
+  body.eb .plugin-page.pp-v2 .ck-maker__avatar { width: 88px; height: 88px; font-size: 36px; box-shadow: 4px 4px 0 var(--eb-ink); }
+  body.eb .plugin-page.pp-v2 .ck-maker h1 { font-size: 32px; }
+  body.eb .plugin-page.pp-v2 .ck-maker__intro { font-size: 15px; }
+
+  body.eb .pp-detail .infoArea { box-shadow: none; }
+  body.eb .plugin-page.pp-detail .pp-title { font-size: 22px; }
+  body.eb .pp-desc__intro { font-size: 17px; }
+}
