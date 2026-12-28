@@ -533,7 +533,7 @@ body.eb .pp-detail .pp-crumb__current { color: var(--eb-ink); font-weight: 700; 
 body.eb .pp-detail .imgArea .thumbnail,
 body.eb .pp-detail .pp-mainvideo { border: var(--eb-line2); border-radius: 0; background: #EDECE4; }
 body.eb .pp-detail .pp-thumbs__item { border: var(--eb-line); border-radius: 0; opacity: .55; }
-body.eb .pp-detail .pp-thumbs__item.is-active { opacity: 1; border: var(--eb-line2); box-shadow: 3px 3px 0 var(--eb-ink); border-color: var(--eb-ink); }
+body.eb .pp-detail .pp-thumbs__item.is-active { opacity: 1; border: var(--eb-line2) !important; border-color: var(--eb-ink) !important; outline: 0 !important; box-shadow: 3px 3px 0 var(--eb-ink) !important; }
 body.eb .pp-detail .pp-thumbs__item:focus-visible { outline-color: var(--eb-ink); }
 body.eb .pp-detail .pp-thumbs__item--video::before { border-radius: 0; background: #FFFFFF; }
 
