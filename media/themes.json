@@ -1,0 +1,79 @@
+{
+  "_설명": "EditBox 테마. id(따옴표 안 영문)가 주소 theme.html?id=… 가 돼요. products 에 카페24 상품번호를 적어요 (상품 하나가 여러 테마에 들어가도 돼요). 지금 진열된 상품이 하나도 없는 테마는 보이지 않아요. cover 는 media 폴더 안 사진 경로나 https 사진 주소예요 (지금은 Unsplash 무료 사진). 적은 순서대로 흘러가요.",
+  "wedding": {
+    "name": "웨딩",
+    "intro": "웨딩 영상에 어울리는 타이틀과 효과를 모았습니다.",
+    "cover": "https://images.unsplash.com/photo-1525258946800-98cfd641d0de",
+    "products": []
+  },
+  "vlog": {
+    "name": "브이로그",
+    "intro": "일상 브이로그를 만들 때 쓰기 좋은 상품을 모았습니다.",
+    "cover": "https://images.unsplash.com/photo-1534961165765-5c9795af911b",
+    "products": [
+      "507",
+      "514",
+      "513"
+    ]
+  },
+  "cinematic": {
+    "name": "시네마틱",
+    "intro": "영화 같은 색과 분위기를 만들 때 쓰는 상품을 모았습니다.",
+    "cover": "https://images.unsplash.com/photo-1649110458068-fc092543c056",
+    "products": [
+      "505"
+    ]
+  },
+  "live": {
+    "name": "라이브",
+    "intro": "라이브 방송과 행사 영상에 쓰기 좋은 상품을 모았습니다.",
+    "cover": "https://images.unsplash.com/photo-1763280290224-1b7ed510a31e",
+    "products": [
+      "513"
+    ]
+  },
+  "shorts": {
+    "name": "쇼츠·릴스",
+    "intro": "쇼츠, 릴스, 틱톡 같은 세로 영상에 쓰는 상품을 모았습니다.",
+    "cover": "https://images.unsplash.com/photo-1632094882991-3e7d693cfb6f",
+    "products": [
+      "507",
+      "514"
+    ]
+  },
+  "lecture": {
+    "name": "강의·튜토리얼",
+    "intro": "강의와 튜토리얼 영상에 쓰기 좋은 상품을 모았습니다.",
+    "cover": "https://images.unsplash.com/photo-1759984782199-a4f6d1b6054e",
+    "products": [
+      "513",
+      "506"
+    ]
+  },
+  "review": {
+    "name": "제품 리뷰",
+    "intro": "제품을 소개하고 리뷰하는 영상에 쓰는 상품을 모았습니다.",
+    "cover": "https://images.unsplash.com/photo-1611174335308-3590dc8a470f",
+    "products": [
+      "513"
+    ]
+  },
+  "travel": {
+    "name": "여행",
+    "intro": "여행 영상에 어울리는 상품을 모았습니다.",
+    "cover": "https://images.unsplash.com/photo-1500835556837-99ac94a94552",
+    "products": []
+  },
+  "interview": {
+    "name": "인터뷰",
+    "intro": "인터뷰 영상에 쓰기 좋은 상품을 모았습니다.",
+    "cover": "https://images.unsplash.com/photo-1562483614-c32ef84ec3af",
+    "products": []
+  },
+  "music": {
+    "name": "뮤직비디오",
+    "intro": "뮤직비디오와 공연 영상에 어울리는 상품을 모았습니다.",
+    "cover": "https://images.unsplash.com/photo-1565035010268-a3816f98589a",
+    "products": []
+  }
+}
