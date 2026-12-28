@@ -684,9 +684,7 @@ body.eb .pp-creator .pp-flow__no {
   background: var(--eb-ink) !important;
   color: #FFFFFF !important;
 }
-body.eb .pp-creator .pp-form input[type="text"],
-body.eb .pp-creator .pp-form input[type="email"],
-body.eb .pp-creator .pp-form input[type="url"],
+body.eb .pp-creator .pp-form input:not([type="radio"]):not([type="checkbox"]),
 body.eb .pp-creator .pp-form select,
 body.eb .pp-creator .pp-form textarea {
   border: var(--eb-line) !important;
@@ -702,3 +700,12 @@ body.eb .pp-creator .pp-form input[type="checkbox"] { accent-color: var(--eb-ink
 body.eb .pp-creator .pp-note,
 body.eb .pp-creator .pp-lead { color: #4A4A4A !important; }
 body.eb .pp-creator .pp-mail { color: var(--eb-ink) !important; text-decoration: underline !important; }
+body.eb .pp-creator .pp-form label:not(.pp-agree):has(> input[type="radio"]),
+body.eb .pp-creator .pp-form label:not(.pp-agree):has(> input[type="checkbox"]) {
+  border: var(--eb-line) !important;
+  border-radius: 0 !important;
+  background: #FFFFFF !important;
+  color: var(--eb-ink) !important;
+  font-weight: 600;
+}
+body.eb .pp-creator .pp-form label:not(.pp-agree):has(> input:checked) { background: var(--eb-lime) !important; }
