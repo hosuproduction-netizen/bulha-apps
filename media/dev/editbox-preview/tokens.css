@@ -66,3 +66,11 @@
   .plugin-page.pp-v2 .ck-search button { padding: 0 16px; }
   .plugin-page.pp-v2 .ck-band__inner { padding: 24px; }
 }
+
+/* 메인 제목 아래 부제 */
+.mk-c h1 { margin-bottom: 12px !important; }
+.mk-sub { margin: 0 0 32px; text-align: center; font-size: var(--t-l); line-height: 1.5; color: var(--ck-sub); }
+@media (max-width: 767px) {
+  .mk-c h1 { margin-bottom: 8px !important; }
+  .mk-sub { margin-bottom: 20px; padding: 0 20px; font-size: var(--t-s); }
+}
