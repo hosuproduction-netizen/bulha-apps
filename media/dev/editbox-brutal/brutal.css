@@ -709,3 +709,24 @@ body.eb .pp-creator .pp-form label:not(.pp-agree):has(> input[type="checkbox"]) 
   font-weight: 600;
 }
 body.eb .pp-creator .pp-form label:not(.pp-agree):has(> input:checked) { background: var(--eb-lime) !important; }
+
+/* 상세 설명 글자 크기 (본문 16px, 소제목 18px) */
+body.eb .pp-desc__media figcaption { padding: 20px 22px 22px; font-size: 16px; line-height: 1.7; }
+body.eb .pp-desc__media figcaption strong { margin-bottom: 6px; font-size: 18px; }
+body.eb .pp-desc__steps li { padding: 24px; }
+body.eb .pp-desc__steps strong { font-size: 18px; }
+body.eb .pp-desc__steps p { margin-top: 6px; font-size: 16px; line-height: 1.7; }
+body.eb .pp-desc__box h3 { font-size: 18px; }
+body.eb .pp-desc__box ul { font-size: 16px; line-height: 1.7; }
+body.eb .pp-desc__faq summary { font-size: 17px; }
+body.eb .pp-desc__faq p { font-size: 16px; line-height: 1.7; }
+@media (max-width: 767px) {
+  body.eb .pp-desc__media figcaption { padding: 16px 18px 18px; font-size: 15px; }
+  body.eb .pp-desc__media figcaption strong { font-size: 17px; }
+  body.eb .pp-desc__steps li { padding: 18px; }
+  body.eb .pp-desc__steps strong { font-size: 17px; }
+  body.eb .pp-desc__steps p,
+  body.eb .pp-desc__box ul,
+  body.eb .pp-desc__faq p { font-size: 15px; }
+  body.eb .pp-desc__faq summary { font-size: 16px; }
+}
