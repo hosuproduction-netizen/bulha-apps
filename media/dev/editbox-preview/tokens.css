@@ -74,3 +74,5 @@
   .mk-c h1 { margin-bottom: 8px !important; }
   .mk-sub { margin-bottom: 20px; padding: 0 20px; font-size: var(--t-s); }
 }
+.mk-br { display: none; }
+@media (max-width: 767px) { .mk-br { display: inline; } }
