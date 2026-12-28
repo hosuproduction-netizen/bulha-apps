@@ -730,3 +730,23 @@ body.eb .pp-desc__faq p { font-size: 16px; line-height: 1.7; }
   body.eb .pp-desc__faq p { font-size: 15px; }
   body.eb .pp-desc__faq summary { font-size: 16px; }
 }
+
+/* 무료 상품 다운로드 버튼 (구매 버튼과 같은 모양) */
+body.eb .pp-detail .pp-download {
+  border: var(--eb-line2) !important;
+  border-radius: 0 !important;
+  background: var(--eb-lime) !important;
+  color: var(--eb-ink) !important;
+  font-weight: 800 !important;
+  box-shadow: none !important;
+}
+body.eb .pp-detail .pp-download:hover { background: var(--eb-ink) !important; color: #FFFFFF !important; }
+body.eb .pp-detail .pp-download--sub {
+  background: #FFFFFF !important;
+  color: var(--eb-ink) !important;
+}
+body.eb .pp-detail .pp-download--sub:hover { background: #F2F1EA !important; color: var(--eb-ink) !important; }
+body.eb .pp-detail .pp-download-meta,
+body.eb .pp-detail .pp-download-meta a,
+body.eb .pp-detail .pp-download-note { color: #4A4A4A; }
+body.eb .pp-detail .pp-download-meta a:hover { color: var(--eb-ink); }
