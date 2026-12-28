@@ -580,6 +580,8 @@ body.eb .plugin-page.pp-creator .pp-title {
   color: var(--eb-ink);
   background: linear-gradient(transparent 58%, var(--eb-lime) 58%);
 }
+body.eb .plugin-page.pp-detail .pp-desc__section > .pp-title,
+body.eb .plugin-page.pp-detail .pp-related > .pp-title { margin-bottom: 24px; }
 body.eb .pp-desc__intro { font-size: 19px; font-weight: 500; }
 body.eb .pp-desc__media,
 body.eb .pp-desc__steps li,
