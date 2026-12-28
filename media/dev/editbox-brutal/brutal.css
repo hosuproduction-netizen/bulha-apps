@@ -1,13 +1,15 @@
 /* =========================================================
-   EditBox 네오 브루탈리즘 시안 (brutal.css)
-   crekit.css 다음에 불러와 덮어씁니다. body에 .eb 클래스.
+   EditBox 네오 브루탈리즘 디자인 (brutal.css)
+   레이아웃 plugin2.html에서 crekit.css 다음에 불러와 덮어씁니다.
+   body에 .eb 클래스가 있을 때만 적용됩니다.
+   되돌리기: plugin2.html의 brutal.css 한 줄을 지우면 이전 디자인으로 돌아갑니다.
    색: 오프화이트 #FFFEF8 · 라임 #D9F85B · 블랙 #181818
        핑크 #FFC8DA(입점 영역만) · 보조 글자 #6B6B6B
    ========================================================= */
 
 @font-face {
   font-family: 'EB Display';
-  src: url('fonts/archivo-black-latin-400-normal.woff2') format('woff2');
+  src: url('https://hosuproduction-netizen.github.io/bulha-apps/media/../../fonts/archivo-black-latin-400-normal.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
@@ -623,3 +625,80 @@ body.eb .pp-detail .ec-base-button a { border-radius: 0 !important; border: var(
   body.eb .plugin-page.pp-detail .pp-title { font-size: 22px; }
   body.eb .pp-desc__intro { font-size: 17px; }
 }
+
+/* =========================================================
+   판매자 모집 (creator.html) — 핑크는 입점 안내에만
+   ========================================================= */
+body.eb .pp-creator .pp-hero--creator {
+  background: var(--eb-pink) !important;
+  border-bottom: var(--eb-line);
+}
+body.eb .pp-creator .pp-hero--creator::before,
+body.eb .pp-creator .pp-hero--creator::after { display: none !important; }
+body.eb .pp-creator .pp-eyebrow {
+  display: inline-block;
+  padding: 4px 10px;
+  border: var(--eb-line);
+  background: var(--eb-bg);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--eb-ink) !important;
+}
+body.eb .pp-creator .pp-hero h1 { font-weight: 900 !important; letter-spacing: -.05em; color: var(--eb-ink) !important; }
+body.eb .pp-creator .pp-hero p { color: var(--eb-ink) !important; }
+body.eb .pp-creator .pp-hero__links span { color: #3A3A3A !important; }
+body.eb .pp-creator .pp-btn {
+  min-height: 52px;
+  padding: 0 28px;
+  border: var(--eb-line2) !important;
+  border-radius: 0 !important;
+  background: var(--eb-ink) !important;
+  color: #FFFFFF !important;
+  font-size: 16px;
+  font-weight: 800;
+  box-shadow: none !important;
+}
+body.eb .pp-creator .pp-btn:hover { background: #FFFFFF !important; color: var(--eb-ink) !important; }
+body.eb .pp-creator .pp-chips li {
+  border: var(--eb-line) !important;
+  border-radius: 0 !important;
+  background: #FFFFFF !important;
+  font-weight: 600;
+  color: var(--eb-ink) !important;
+}
+body.eb .pp-creator .pp-card3,
+body.eb .pp-creator .pp-flow li,
+body.eb .pp-creator .pp-form {
+  border: var(--eb-line) !important;
+  border-radius: 0 !important;
+  background: #FFFFFF !important;
+  box-shadow: none !important;
+}
+body.eb .pp-creator .pp-form { border-width: 2px !important; box-shadow: 6px 6px 0 var(--eb-ink) !important; }
+body.eb .pp-creator .pp-card3 strong,
+body.eb .pp-creator .pp-flow strong { font-weight: 800; color: var(--eb-ink) !important; }
+body.eb .pp-creator .pp-card3 p,
+body.eb .pp-creator .pp-flow p { color: #4A4A4A !important; }
+body.eb .pp-creator .pp-flow__no {
+  border-radius: 0 !important;
+  background: var(--eb-ink) !important;
+  color: #FFFFFF !important;
+}
+body.eb .pp-creator .pp-form input[type="text"],
+body.eb .pp-creator .pp-form input[type="email"],
+body.eb .pp-creator .pp-form input[type="url"],
+body.eb .pp-creator .pp-form select,
+body.eb .pp-creator .pp-form textarea {
+  border: var(--eb-line) !important;
+  border-radius: 0 !important;
+  background: #FFFFFF !important;
+  color: var(--eb-ink) !important;
+}
+body.eb .pp-creator .pp-form input:focus,
+body.eb .pp-creator .pp-form select:focus,
+body.eb .pp-creator .pp-form textarea:focus { outline: 0; box-shadow: 3px 3px 0 var(--eb-ink) !important; border-color: var(--eb-ink) !important; }
+body.eb .pp-creator .pp-form input[type="radio"],
+body.eb .pp-creator .pp-form input[type="checkbox"] { accent-color: var(--eb-ink); }
+body.eb .pp-creator .pp-note,
+body.eb .pp-creator .pp-lead { color: #4A4A4A !important; }
+body.eb .pp-creator .pp-mail { color: var(--eb-ink) !important; text-decoration: underline !important; }
