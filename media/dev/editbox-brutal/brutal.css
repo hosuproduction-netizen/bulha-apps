@@ -468,10 +468,10 @@ body.eb .plugin-page.pp-v2 .ck-maker__cover {
   background-image: none;
 }
 body.eb .plugin-page.pp-v2 .ck-maker__inner {
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 28px;
   max-width: var(--ck-wide);
-  margin: -64px auto 0;
+  margin: 0 auto;
   padding: 0 var(--ck-pad) 36px;
 }
 body.eb .plugin-page.pp-v2 .ck-maker__avatar {
@@ -479,12 +479,13 @@ body.eb .plugin-page.pp-v2 .ck-maker__avatar {
   height: 136px;
   border: var(--eb-line2);
   border-radius: 0;
+  margin-top: -68px;
   box-shadow: 6px 6px 0 var(--eb-ink);
   font-family: var(--ck-font);
   font-size: 56px;
   font-weight: 900;
 }
-body.eb .plugin-page.pp-v2 .ck-maker__info { padding-top: 0; }
+body.eb .plugin-page.pp-v2 .ck-maker__info { padding-top: 24px; }
 body.eb .plugin-page.pp-v2 .ck-maker h1 { margin-bottom: 10px; font-size: 44px; font-weight: 900; letter-spacing: -.045em; }
 body.eb .plugin-page.pp-v2 .ck-maker__team { height: 28px; border: 0; border-radius: 0; background: var(--eb-ink); color: #FFFFFF; font-size: 13px; }
 body.eb .plugin-page.pp-v2 .ck-maker__intro { font-size: 16px; color: #3A3A3A; }
@@ -610,8 +611,9 @@ body.eb .pp-detail .ec-base-button a { border-radius: 0 !important; border: var(
   body.eb .plugin-page.pp-v2 .ck-themehero__intro { font-size: 15px; }
 
   body.eb .plugin-page.pp-v2 .ck-maker__cover { height: 88px; }
-  body.eb .plugin-page.pp-v2 .ck-maker__inner { align-items: flex-start; gap: 16px; margin-top: -44px; padding-bottom: 28px; }
-  body.eb .plugin-page.pp-v2 .ck-maker__avatar { width: 88px; height: 88px; font-size: 36px; box-shadow: 4px 4px 0 var(--eb-ink); }
+  body.eb .plugin-page.pp-v2 .ck-maker__inner { gap: 0; padding-bottom: 28px; }
+  body.eb .plugin-page.pp-v2 .ck-maker__info { padding-top: 16px; }
+  body.eb .plugin-page.pp-v2 .ck-maker__avatar { margin-top: -44px; width: 88px; height: 88px; font-size: 36px; box-shadow: 4px 4px 0 var(--eb-ink); }
   body.eb .plugin-page.pp-v2 .ck-maker h1 { font-size: 32px; }
   body.eb .plugin-page.pp-v2 .ck-maker__intro { font-size: 15px; }
 
