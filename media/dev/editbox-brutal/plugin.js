@@ -25,6 +25,12 @@
   }
 
   var APP_NAMES = { resolve: 'DaVinci Resolve' };
+  // 플러그인 페이지 주소: 지금 주소에서 /plugins 까지를 찾아 붙여요.
+  // (/plugins 처럼 끝에 / 가 없는 주소나 미리보기 /skin-skin5/plugins/ 에서도 같은 폴더로 가도록)
+  function pluginsPath(file) {
+    var m = location.pathname.match(/^(.*?\/plugins)(\/|$)/);
+    return (m ? m[1] : '/plugins') + '/' + file;
+  }
   function isV2() { return !!document.querySelector('.plugin-page.pp-v2'); }
 
   var FILTERS = {
@@ -596,20 +602,25 @@
     var noHover = window.matchMedia && window.matchMedia('(hover: none)').matches;
     var saveData = navigator.connection && navigator.connection.saveData;
     var enabled = !!(noHover && !saveData && 'IntersectionObserver' in window);
-    var items = [], current = null, timer = 0, io = null;
+    var items = [], current = [], timer = 0, io = null;
     function pick() {
       timer = 0;
-      var best = null, bestScore = 0, mid = window.innerHeight / 2;
+      var best = null, bestScore = 0, bestTop = 0, mid = window.innerHeight / 2;
       items.forEach(function (it) {
         if (it.ratio < 0.6 || !it.card.classList.contains('has-video')) return;
         var r = it.card.getBoundingClientRect();
         var score = it.ratio - Math.abs((r.top + r.bottom) / 2 - mid) / (window.innerHeight * 4);
-        if (score > bestScore) { bestScore = score; best = it; }
+        if (score > bestScore) { bestScore = score; best = it; bestTop = r.top; }
       });
-      if (best === current) return;
-      if (current) current.stop();
-      current = best;
-      if (current) current.play();
+      // 가장 잘 보이는 카드와 같은 줄(2열이면 옆 칸)에 있는 카드도 함께 재생해요
+      var next = [];
+      if (best) items.forEach(function (it) {
+        if (it.ratio < 0.6 || !it.card.classList.contains('has-video')) return;
+        if (Math.abs(it.card.getBoundingClientRect().top - bestTop) < 12) next.push(it);
+      });
+      current.forEach(function (it) { if (next.indexOf(it) < 0) it.stop(); });
+      next.forEach(function (it) { if (current.indexOf(it) < 0) it.play(); });
+      current = next;
     }
     function update() { if (!timer) timer = setTimeout(pick, 150); }
     if (enabled) {
@@ -621,7 +632,7 @@
       }, { threshold: [0, 0.3, 0.6, 0.8, 1] });
       window.addEventListener('scroll', update, { passive: true });
       document.addEventListener('visibilitychange', function () {
-        if (document.hidden && current) { current.stop(); current = null; } else update();
+        if (document.hidden) { current.forEach(function (it) { it.stop(); }); current = []; } else update();
       });
     }
     return {
@@ -866,7 +877,7 @@
       var by = card.querySelector('.pp-by');
       var hit = by && find(card.getAttribute('data-pp-maker'));
       if (!by || !hit) return;
-      by.setAttribute('data-ck-href', 'maker.html?id=' + encodeURIComponent(hit.id));
+      by.setAttribute('data-ck-href', pluginsPath('maker.html?id=' + encodeURIComponent(hit.id)));
       by.setAttribute('role', 'link');
       by.setAttribute('title', hit.info.name + ' 페이지 보기');
     }
@@ -1006,7 +1017,7 @@
         if (!items.length) return;
         var a = document.createElement('a');
         a.className = 'ck-flow__item';
-        a.href = 'theme.html?id=' + encodeURIComponent(id);
+        a.href = pluginsPath('theme.html?id=' + encodeURIComponent(id));
         var cover = coverOf(t, 640, 640, items, map);
         if (cover) a.style.backgroundImage = 'url("' + cover + '")';
         a.setAttribute('draggable', 'false');
@@ -1302,7 +1313,7 @@
       if (table && rows.length === 0) {
         var p = document.createElement('p');
         p.className = 'pp-none';
-        p.textContent = box.id === 'prdReview' ? '아직 후기가 없어요. 첫 후기를 남겨 주세요.' : '궁금한 점은 문의하기로 남겨 주세요.';
+        p.textContent = box.id === 'prdReview' ? '아직 후기가 없습니다. 첫 후기를 남겨 주세요.' : '궁금한 점은 문의하기로 남겨 주세요.';
         table.parentNode.replaceChild(p, table);
         var paging = box.querySelector('.ec-base-paginate');
         if (paging) paging.style.display = 'none';
@@ -1446,7 +1457,7 @@
       if (mine === 'mobile' && items.length > 1) {
         var note = document.createElement('p');
         note.className = 'pp-download-note';
-        note.textContent = '컴퓨터에서 설치하는 프로그램이에요. 컴퓨터로 이 페이지를 열어 받아 주세요.';
+        note.textContent = '컴퓨터에서 설치하는 프로그램입니다. 컴퓨터로 이 페이지를 열어 받아 주세요.';
         box.appendChild(note);
       }
       action.insertBefore(box, action.firstChild);
@@ -1454,7 +1465,7 @@
     // 무료 상품은 하단 고정 바를 쓰지 않아요 (휴대폰에선 설치할 수 없고, 위쪽 버튼이면 충분해서)
 
     var assure = page.querySelector('.pp-assure');
-    if (assure) assure.innerHTML = '<li>무료 배포</li><li>회원가입 없이 바로 받기</li><li>한국어 영상 가이드</li>';
+    if (assure) assure.innerHTML = '<li>무료 배포</li><li>회원가입 없이 바로 받기</li>';
 
     var needJson = items.some(function (item) { return item.appId; });
     if (!needJson) return;
