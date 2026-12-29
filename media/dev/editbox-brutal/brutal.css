@@ -750,3 +750,11 @@ body.eb .pp-detail .pp-download-meta,
 body.eb .pp-detail .pp-download-meta a,
 body.eb .pp-detail .pp-download-note { color: #4A4A4A; }
 body.eb .pp-detail .pp-download-meta a:hover { color: var(--eb-ink); }
+
+/* 판매자 모집: 양옆 여백을 헤더·푸터·메인과 같은 선에 맞춤 */
+body.eb .plugin-page.pp-creator .pp-section,
+body.eb .plugin-page.pp-creator .pp-creator__block {
+  max-width: var(--ck-wide);
+  padding-left: var(--ck-pad);
+  padding-right: var(--ck-pad);
+}
