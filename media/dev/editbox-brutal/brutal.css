@@ -785,23 +785,18 @@ body.eb .pp-creator .pp-form__done p { margin: 0; font-size: 16px; line-height: 
    ========================================================= */
 body.eb-sub { font-family: 'Pretendard Variable', Pretendard, -apple-system, sans-serif; }
 body.eb-sub #container { background: var(--eb-bg); }
-body.eb-sub #contents {
-  max-width: var(--ck-wide);
-  margin: 0 auto;
-  padding: 32px var(--ck-pad) 96px;
-  color: var(--eb-ink);
-}
-body.eb-sub #contents .RTMB { display: none; }
-body.eb-sub #contents .path { margin: 0 0 8px; text-align: left; float: none; }
-body.eb-sub #contents .path ol { justify-content: flex-start; }
+body.eb-sub #contents { color: var(--eb-ink); }
 body.eb-sub #contents .path,
 body.eb-sub #contents .path a { font-size: 13px; color: var(--eb-sub); }
 body.eb-sub #contents .path strong { color: var(--eb-ink); font-weight: 700; }
 
 /* 제목 */
-body.eb-sub #contents .titleArea { margin: 0 0 28px; padding: 0; text-align: left; border: 0; }
 body.eb-sub #contents .titleArea h2 {
   display: inline-block;
+  align-self: center;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
   padding: 0 6px;
   font-size: clamp(30px, 3.4vw, 44px);
   font-weight: 900;
@@ -814,8 +809,7 @@ body.eb-sub #contents .titleArea--middle h3 { font-size: 20px; font-weight: 800;
 body.eb-sub #contents .titleArea p { color: var(--eb-sub); }
 
 /* 단계 표시 (장바구니 → 주문서 → 완료) */
-body.eb-sub #contents .ec-base-step { margin: 0 0 32px; text-align: left; }
-body.eb-sub #contents .ec-base-step .step { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-start; }
+body.eb-sub #contents .ec-base-step .step { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 body.eb-sub #contents .ec-base-step .step li {
   margin: 0; padding: 6px 12px;
   border: var(--eb-line);
@@ -909,8 +903,7 @@ body.eb-sub #contents .xans-myshop-orderstate {
 }
 body.eb-sub #contents .xans-myshop-main li a:hover { background: var(--eb-lime); }
 
+body.eb-sub #contents .ec-base-help > h3 { padding: 16px 20px 0; border: 0; }
 @media (max-width: 767px) {
-  body.eb-sub #contents { padding: 20px var(--ck-pad) 64px; }
-  body.eb-sub #contents .titleArea { margin-bottom: 20px; }
   body.eb-sub #contents .ec-base-step .step li { padding: 5px 9px; font-size: 13px; }
 }
