@@ -907,3 +907,37 @@ body.eb-sub #contents .ec-base-help > h3 { padding: 16px 20px 0; border: 0; }
 @media (max-width: 767px) {
   body.eb-sub #contents .ec-base-step .step li { padding: 5px 9px; font-size: 13px; }
 }
+
+/* 회원가입 (약관동의 → 정보입력 → 가입완료): 위쪽 라임 띠 + 흰 카드 */
+body.eb-sub #container:has(.xans-member-join, .xans-member-agreement, .xans-member-joincomplete) {
+  background: linear-gradient(to bottom, var(--eb-lime) 0, var(--eb-lime) 318px, var(--eb-ink) 318px, var(--eb-ink) 320px, var(--eb-bg) 320px) !important;
+}
+body.eb-sub #contents:has(.xans-member-join, .xans-member-agreement, .xans-member-joincomplete) .titleArea h2 { background: linear-gradient(transparent 60%, #FFFFFF 60%) !important; }
+body.eb-sub #contents:has(.xans-member-join, .xans-member-agreement, .xans-member-joincomplete) .path,
+body.eb-sub #contents:has(.xans-member-join, .xans-member-agreement, .xans-member-joincomplete) .path a { color: var(--eb-ink); }
+body.eb-sub #contents .xans-member-join,
+body.eb-sub #contents .xans-member-agreement,
+body.eb-sub #contents .xans-member-joincomplete {
+  position: relative;
+  padding: 32px 40px 40px;
+  border: var(--eb-line2);
+  background: #FFFFFF;
+  box-shadow: 8px 8px 0 var(--eb-ink);
+}
+body.eb-sub #contents .xans-member-join > :first-child,
+body.eb-sub #contents .xans-member-agreement > :first-child,
+body.eb-sub #contents .xans-member-joincomplete > :first-child { margin-top: 0 !important; }
+body.eb-sub #contents .xans-member-join .ec-base-table th { background: #F7F6F0; }
+@media (max-width: 767px) {
+  body.eb-sub #container:has(.xans-member-join, .xans-member-agreement, .xans-member-joincomplete) {
+    background: linear-gradient(to bottom, var(--eb-lime) 0, var(--eb-lime) 112px, var(--eb-ink) 112px, var(--eb-ink) 113.5px, var(--eb-bg) 113.5px) !important;
+  }
+  body.eb-sub #contents:has(.xans-member-join, .xans-member-agreement, .xans-member-joincomplete) > :not(form),
+  body.eb-sub #contents:has(.xans-member-join, .xans-member-agreement, .xans-member-joincomplete) > :not(form) * {
+    background-color: transparent !important;
+    border-color: rgba(24, 24, 24, .25) !important;
+  }
+  body.eb-sub #contents .xans-member-join,
+  body.eb-sub #contents .xans-member-agreement,
+  body.eb-sub #contents .xans-member-joincomplete { margin: 0 12px; padding: 16px 14px 24px; box-shadow: 4px 4px 0 var(--eb-ink); }
+}
