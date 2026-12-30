@@ -758,3 +758,159 @@ body.eb .plugin-page.pp-creator .pp-creator__block {
   padding-left: var(--ck-pad);
   padding-right: var(--ck-pad);
 }
+
+/* 판매자 신청: 접수 안내와 오류 안내 */
+.pp-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+body.eb .pp-creator .pp-form__msg {
+  border: var(--eb-line);
+  border-radius: 0 !important;
+  background: #FFF1F1 !important;
+  color: #B42318 !important;
+}
+body.eb .pp-creator .pp-form__msg a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+body.eb .pp-creator .pp-btn:disabled { opacity: .6; cursor: progress; }
+body.eb .pp-creator .pp-form__done {
+  max-width: 860px;
+  padding: 40px 32px;
+  border: var(--eb-line2);
+  background: var(--eb-lime);
+  box-shadow: 6px 6px 0 var(--eb-ink);
+}
+body.eb .pp-creator .pp-form__done strong { display: block; margin-bottom: 8px; font-size: 24px; font-weight: 900; letter-spacing: -.03em; color: var(--eb-ink); }
+body.eb .pp-creator .pp-form__done p { margin: 0; font-size: 16px; line-height: 1.7; color: var(--eb-ink); }
+
+/* =========================================================
+   일반 쇼핑몰 화면 (로그인 후 마이페이지, 장바구니, 주문서, 회원가입 등)
+   EditBox 쇼핑몰 레이아웃(layout.html)에서 body에 .eb-sub가 붙습니다.
+   ========================================================= */
+body.eb-sub { font-family: 'Pretendard Variable', Pretendard, -apple-system, sans-serif; }
+body.eb-sub #container { background: var(--eb-bg); }
+body.eb-sub #contents {
+  max-width: var(--ck-wide);
+  margin: 0 auto;
+  padding: 32px var(--ck-pad) 96px;
+  color: var(--eb-ink);
+}
+body.eb-sub #contents .RTMB { display: none; }
+body.eb-sub #contents .path { margin: 0 0 8px; text-align: left; float: none; }
+body.eb-sub #contents .path ol { justify-content: flex-start; }
+body.eb-sub #contents .path,
+body.eb-sub #contents .path a { font-size: 13px; color: var(--eb-sub); }
+body.eb-sub #contents .path strong { color: var(--eb-ink); font-weight: 700; }
+
+/* 제목 */
+body.eb-sub #contents .titleArea { margin: 0 0 28px; padding: 0; text-align: left; border: 0; }
+body.eb-sub #contents .titleArea h2 {
+  display: inline-block;
+  padding: 0 6px;
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: 900;
+  letter-spacing: -.045em;
+  color: var(--eb-ink);
+  background: linear-gradient(transparent 60%, var(--eb-lime) 60%);
+}
+body.eb-sub #contents .titleArea h3,
+body.eb-sub #contents .titleArea--middle h3 { font-size: 20px; font-weight: 800; letter-spacing: -.03em; color: var(--eb-ink); }
+body.eb-sub #contents .titleArea p { color: var(--eb-sub); }
+
+/* 단계 표시 (장바구니 → 주문서 → 완료) */
+body.eb-sub #contents .ec-base-step { margin: 0 0 32px; text-align: left; }
+body.eb-sub #contents .ec-base-step .step { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-start; }
+body.eb-sub #contents .ec-base-step .step li {
+  margin: 0; padding: 6px 12px;
+  border: var(--eb-line);
+  background: #FFFFFF;
+  font-size: 14px; font-weight: 700; color: var(--eb-sub);
+}
+body.eb-sub #contents .ec-base-step .step li::before,
+body.eb-sub #contents .ec-base-step .step li::after { display: none; }
+body.eb-sub #contents .ec-base-step .step li.selected { background: var(--eb-ink); color: #FFFFFF; border-color: var(--eb-ink); }
+
+/* 탭 */
+body.eb-sub #contents .ec-base-tab .menu { border-bottom: var(--eb-line); }
+body.eb-sub #contents .ec-base-tab .menu li,
+body.eb-sub #contents .ec-base-tab .menu li a { border-radius: 0 !important; }
+body.eb-sub #contents .ec-base-tab .menu li a { border: 0; font-weight: 700; color: var(--eb-sub); background: transparent; }
+body.eb-sub #contents .ec-base-tab .menu li.selected a,
+body.eb-sub #contents .ec-base-tab .menu li.selected { background: var(--eb-ink); color: #FFFFFF; border-color: var(--eb-ink); }
+
+/* 표 */
+body.eb-sub #contents .ec-base-table table { border-top: var(--eb-line2); border-bottom: var(--eb-line); background: #FFFFFF; }
+body.eb-sub #contents .ec-base-table th { background: #F4F3EC; color: var(--eb-ink); font-weight: 700; }
+body.eb-sub #contents .ec-base-table th,
+body.eb-sub #contents .ec-base-table td { border-color: #DCDAD0; }
+body.eb-sub #contents .ec-base-table .txtEm,
+body.eb-sub #contents .ec-base-table .txtWarn,
+body.eb-sub #contents .required,
+body.eb-sub #contents .icoRequired { color: #B42318; }
+
+/* 입력칸 */
+body.eb-sub #contents input[type="text"],
+body.eb-sub #contents input[type="password"],
+body.eb-sub #contents input[type="email"],
+body.eb-sub #contents input[type="tel"],
+body.eb-sub #contents input[type="number"],
+body.eb-sub #contents select,
+body.eb-sub #contents textarea {
+  min-height: 44px;
+  border: var(--eb-line) !important;
+  border-radius: 0 !important;
+  background-color: #FFFFFF;
+  color: var(--eb-ink);
+  box-shadow: none !important;
+}
+body.eb-sub #contents input:focus,
+body.eb-sub #contents select:focus,
+body.eb-sub #contents textarea:focus { outline: 0; box-shadow: 3px 3px 0 var(--eb-ink) !important; }
+body.eb-sub #contents input[type="radio"],
+body.eb-sub #contents input[type="checkbox"] { accent-color: var(--eb-ink); }
+
+/* 버튼: 주요 동작은 라임, 나머지는 흰 바탕 */
+body.eb-sub #contents [class*="btnSubmit"],
+body.eb-sub #contents [class*="btnEm"] {
+  border: var(--eb-line2) !important;
+  border-radius: 0 !important;
+  background: var(--eb-lime) !important;
+  color: var(--eb-ink) !important;
+  font-weight: 800 !important;
+  box-shadow: none !important;
+}
+body.eb-sub #contents [class*="btnSubmit"]:hover,
+body.eb-sub #contents [class*="btnEm"]:hover { background: var(--eb-ink) !important; color: #FFFFFF !important; }
+body.eb-sub #contents [class*="btnNormal"],
+body.eb-sub #contents [class*="btnBasic"],
+body.eb-sub #contents [class*="btnWhite"] {
+  border: var(--eb-line) !important;
+  border-radius: 0 !important;
+  background: #FFFFFF !important;
+  color: var(--eb-ink) !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+body.eb-sub #contents [class*="btnNormal"]:hover,
+body.eb-sub #contents [class*="btnBasic"]:hover { background: #F2F1EA !important; }
+
+/* 안내 상자, 빈 화면 */
+body.eb-sub #contents .ec-base-help,
+body.eb-sub #contents .ec-base-box { border: var(--eb-line) !important; border-radius: 0 !important; background: #FFFFFF; }
+body.eb-sub #contents .ec-base-help h3 { color: var(--eb-ink); font-weight: 800; }
+body.eb-sub #contents .ec-base-help,
+body.eb-sub #contents .ec-base-help li { color: #4A4A4A; }
+body.eb-sub #contents .ec-base-prdEmpty,
+body.eb-sub #contents .message,
+body.eb-sub #contents .empty { color: var(--eb-sub); }
+
+/* 마이페이지 메뉴 칸 */
+body.eb-sub #contents .xans-myshop-main li,
+body.eb-sub #contents .xans-myshop-asyncbenefit,
+body.eb-sub #contents .xans-myshop-orderstate {
+  border-color: var(--eb-ink) !important;
+  border-radius: 0 !important;
+}
+body.eb-sub #contents .xans-myshop-main li a:hover { background: var(--eb-lime); }
+
+@media (max-width: 767px) {
+  body.eb-sub #contents { padding: 20px var(--ck-pad) 64px; }
+  body.eb-sub #contents .titleArea { margin-bottom: 20px; }
+  body.eb-sub #contents .ec-base-step .step li { padding: 5px 9px; font-size: 13px; }
+}
